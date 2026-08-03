@@ -28,8 +28,32 @@ npm run build
 # 프로덕션 서버 실행
 npm start
 
-# 린트 검사
-npm run lint
+# 코드 검사 및 포맷팅
+npm run lint           # ESLint 검사
+npm run lint:fix       # ESLint 자동 수정
+npm run format         # Prettier 포맷팅
+npm run format:check   # Prettier 검사만
+npm run typecheck      # TypeScript 타입 체크
+npm run check-all      # 모든 검사 통합 실행 (권장)
+```
+
+## ⚡ 자주 사용하는 명령어
+
+```bash
+# 개발
+npm run dev         # 개발 서버 실행 (Turbopack)
+npm run build       # 프로덕션 빌드
+npm run check-all   # 모든 검사 통합 실행 (권장)
+
+# UI 컴포넌트
+npx shadcn@latest add button    # 새 컴포넌트 추가
+```
+
+## ✅ 작업 완료 체크리스트
+
+```bash
+npm run check-all   # 모든 검사 통과 확인
+npm run build       # 빌드 성공 확인
 ```
 
 ## 프로젝트 구조 및 아키텍처
@@ -129,8 +153,16 @@ import { Button } from "@/components/ui/button";
 - **shadcn**: shadcn/ui 컴포넌트 관리
 - **shrimp-task-manager**: 작업 관리
 
+## Git Hooks
+
+프로젝트는 Husky를 사용하여 커밋 전 자동 검증을 수행합니다:
+- **pre-commit**: 스테이지된 파일에 대해 ESLint + Prettier 자동 실행
+- 커밋 전 자동으로 코드 품질 검사 및 포맷팅 수행
+
 ## 추가 참고사항
 
 - **Turbopack**: 개발 서버는 Turbopack을 사용하여 더 빠른 개발 경험 제공
 - **폰트**: Geist Sans 폰트를 기본으로 사용
 - **다크 모드**: next-themes를 통해 시스템 설정 기반 자동 전환 지원
+
+💡 **상세 규칙은 위 개발 가이드 문서들을 참조하세요**
