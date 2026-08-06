@@ -1,8 +1,103 @@
-export default function EventsPage() {
+import Link from "next/link";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { EventCard } from "@/components/events/event-card";
+import { getUserHostedEvents, getUserEvents, getEventWithHost } from "@/lib/data";
+
+/**
+ * 이벤트 목록 페이지 (Server Component)
+ *
+ * 현재 사용자가 만든 이벤트와 참여한 이벤트를 표시합니다.
+ */
+export default async function EventsPage() {
+  // 현재 사용자 ID (Phase 2: 하드코딩)
+  const currentUserId = "user-001";
+
+  // 내가 만든 이벤트
+  const hostedEvents = getUserHostedEvents(currentUserId);
+  const hostedEventsWithHost = hostedEvents
+    .map((event) => getEventWithHost(event.id))
+    .filter((event) => event !== undefined);
+
+  // 내가 참여한 이벤트
+  const participatingEvents = getUserEvents(currentUserId);
+  const participatingEventsWithHost = participatingEvents
+    .map((event) => getEventWithHost(event.id))
+    .filter((event) => event !== undefined);
+
+  // 호스팅 이벤트가 있을 때만 FAB 표시
+  const showFAB = hostedEvents.length > 0;
+
   return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">내 이벤트 목록</h1>
-      <p className="text-gray-600">Phase 2에서 이벤트 카드 리스트 구현 예정</p>
+    <div className="space-y-8 pb-24">
+      {/* 헤더 */}
+      <div>
+        <h1 className="text-2xl font-bold">내 이벤트</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          참여하거나 호스팅하는 이벤트를 관리하세요
+        </p>
+      </div>
+
+      {/* 내가 만든 이벤트 */}
+      <section>
+        <h2 className="mb-4 text-lg font-semibold">내가 만든 이벤트</h2>
+        {hostedEventsWithHost.length === 0 ? (
+          <EmptyState
+            title="아직 만든 이벤트가 없어요"
+            description="새로운 이벤트를 만들어 사람들을 초대해보세요!"
+            action={
+              <Link href="/events/new">
+                <Button>
+                  <Plus className="mr-2 h-4 w-4" />
+                  이벤트 만들기
+                </Button>
+              </Link>
+            }
+          />
+        ) : (
+          <div className="grid gap-4">
+            {hostedEventsWithHost.map((event) => (
+              <Link key={event.id} href={`/events/${event.id}`}>
+                <EventCard event={event} variant="compact" />
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* 내가 참여한 이벤트 */}
+      <section>
+        <h2 className="mb-4 text-lg font-semibold">내가 참여한 이벤트</h2>
+        {participatingEventsWithHost.length === 0 ? (
+          <EmptyState
+            title="참여한 이벤트가 없어요"
+            description="초대 코드로 이벤트에 참여해보세요!"
+          />
+        ) : (
+          <div className="grid gap-4">
+            {participatingEventsWithHost.map((event) => (
+              <Link key={event.id} href={`/events/${event.id}`}>
+                <EventCard event={event} variant="compact" />
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {/* FAB (Floating Action Button) - 하단 네비게이션 위 */}
+      {/* 호스팅 이벤트가 있을 때만 표시 */}
+      {showFAB && (
+        <Link
+          href="/events/new"
+          className="fixed bottom-20 right-4 z-10"
+          aria-label="이벤트 만들기"
+        >
+          <Button size="lg" className="h-14 w-14 rounded-full shadow-lg">
+            <Plus className="h-6 w-6" />
+          </Button>
+        </Link>
+      )}
     </div>
   );
 }
