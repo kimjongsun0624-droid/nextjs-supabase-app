@@ -1,50 +1,59 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { Hero } from "@/components/hero";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { ConnectSupabaseSteps } from "@/components/tutorial/connect-supabase-steps";
-import { SignUpUserSteps } from "@/components/tutorial/sign-up-user-steps";
-import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Calendar, Link as LinkIcon, Users } from "lucide-react";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center">
-      <div className="flex w-full flex-1 flex-col items-center gap-20">
-        <nav className="flex h-16 w-full justify-center border-b border-b-foreground/10">
-          <div className="flex w-full max-w-5xl items-center justify-between p-3 px-5 text-sm">
-            <div className="flex items-center gap-5 font-semibold">
-              <Link href={"/"}>Next.js Supabase Starter</Link>
-              <div className="flex items-center gap-2">
-                <DeployButton />
-              </div>
-            </div>
-            {!hasEnvVars ? <EnvVarWarning /> : <AuthButton />}
-          </div>
-        </nav>
-        <div className="flex max-w-5xl flex-1 flex-col gap-20 p-5">
-          <Hero />
-          <main className="flex flex-1 flex-col gap-6 px-4">
-            <h2 className="mb-4 text-xl font-medium">Next steps</h2>
-            {hasEnvVars ? <SignUpUserSteps /> : <ConnectSupabaseSteps />}
-          </main>
+    <main className="flex min-h-screen flex-col items-center justify-center p-8">
+      <div className="max-w-4xl space-y-12 text-center">
+        {/* 헤더 */}
+        <div className="space-y-4">
+          <h1 className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-5xl font-bold text-transparent md:text-6xl">
+            Gather
+          </h1>
+          <p className="text-xl text-muted-foreground md:text-2xl">
+            초대 링크 하나로 모든 것을 해결하는 일회성 이벤트 관리 플랫폼
+          </p>
         </div>
 
-        <footer className="mx-auto flex w-full items-center justify-center gap-8 border-t py-16 text-center text-xs">
-          <p>
-            Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              Supabase
-            </a>
-          </p>
-          <ThemeSwitcher />
-        </footer>
+        {/* 주요 기능 3가지 */}
+        <div className="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="space-y-3 rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+            <Calendar className="mx-auto h-10 w-10 text-primary" />
+            <h3 className="text-lg font-semibold">간편한 이벤트 생성</h3>
+            <p className="text-sm text-muted-foreground">
+              제목, 날짜, 장소만 입력하면 즉시 이벤트 생성
+            </p>
+          </div>
+
+          <div className="space-y-3 rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+            <LinkIcon className="mx-auto h-10 w-10 text-primary" />
+            <h3 className="text-lg font-semibold">원클릭 초대 시스템</h3>
+            <p className="text-sm text-muted-foreground">
+              자동 생성된 초대 링크를 카카오톡으로 간편 공유
+            </p>
+          </div>
+
+          <div className="space-y-3 rounded-lg border bg-card p-6 text-card-foreground shadow-sm">
+            <Users className="mx-auto h-10 w-10 text-primary" />
+            <h3 className="text-lg font-semibold">실시간 참여자 관리</h3>
+            <p className="text-sm text-muted-foreground">참여자 목록 자동 업데이트로 현황 파악</p>
+          </div>
+        </div>
+
+        {/* CTA 버튼 */}
+        <div className="pt-8">
+          <Link href="/auth/login">
+            <Button size="lg" className="px-8 py-6 text-lg">
+              Google로 시작하기
+            </Button>
+          </Link>
+        </div>
+
+        {/* 부가 정보 */}
+        <p className="pt-8 text-sm text-muted-foreground">
+          5-30명 규모의 소규모 이벤트에 최적화된 플랫폼
+        </p>
       </div>
     </main>
   );
