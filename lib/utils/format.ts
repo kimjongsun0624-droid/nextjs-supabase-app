@@ -26,6 +26,25 @@ export function formatDate(dateString: string): string {
 }
 
 /**
+ * 날짜를 짧은 형식(YYYY-MM-DD)으로 포맷
+ *
+ * @param dateString - ISO 8601 형식의 날짜 문자열
+ * @returns "YYYY-MM-DD" 형식의 문자열
+ *
+ * @example
+ * formatDateShort("2025-01-15T10:00:00.000Z")
+ * // => "2025-01-15"
+ */
+export function formatDateShort(dateString: string): string {
+  const date = new Date(dateString);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+/**
  * 이름에서 이니셜 추출 (최대 2자리)
  *
  * 한글: 성+이름 첫 글자 (예: "김민준" → "김민")

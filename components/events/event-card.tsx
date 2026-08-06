@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { EventCardProps } from "@/lib/types/components";
 import { cn } from "@/lib/utils";
+import { formatDate, getInitials } from "@/lib/utils/format";
 
 /**
  * 이벤트 카드 컴포넌트
@@ -23,18 +24,6 @@ export function EventCard({
   showStatus = true,
   variant = "default",
 }: EventCardProps) {
-  // 날짜 포맷팅
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return new Intl.DateTimeFormat("ko-KR", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(date);
-  };
-
   // 상태별 배지 색상
   const getStatusBadge = (status: string) => {
     switch (status) {
@@ -47,16 +36,6 @@ export function EventCard({
       default:
         return null;
     }
-  };
-
-  // 호스트 이름 이니셜 추출
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
   };
 
   // Compact variant

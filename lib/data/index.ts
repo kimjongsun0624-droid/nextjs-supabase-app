@@ -18,6 +18,9 @@ import { dummyParticipants } from "./participants";
 // 데이터 Export
 export { dummyUsers, dummyEvents, dummyParticipants };
 
+// 관리자 데이터 Export
+export * from "./admin";
+
 /**
  * ID로 사용자 조회
  *
