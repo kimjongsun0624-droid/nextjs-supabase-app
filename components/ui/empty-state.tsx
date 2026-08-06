@@ -1,5 +1,21 @@
 import { Button } from "@/components/ui/button";
-import type { EmptyStateProps } from "@/lib/types";
+
+/**
+ * EmptyState Props
+ *
+ * action은 ReactNode 또는 { label, onClick } 둘 다 지원
+ */
+interface EmptyStateProps {
+  icon?: React.ComponentType<{ className?: string }>;
+  title: string;
+  description?: string;
+  action?:
+    | React.ReactNode
+    | {
+        label: string;
+        onClick: () => void;
+      };
+}
 
 export function EmptyState({ icon: Icon, title, description, action }: EmptyStateProps) {
   return (
@@ -7,7 +23,15 @@ export function EmptyState({ icon: Icon, title, description, action }: EmptyStat
       {Icon && <Icon className="mb-4 h-16 w-16 text-muted-foreground" />}
       <h3 className="mb-2 text-lg font-semibold">{title}</h3>
       {description && <p className="mb-4 text-muted-foreground">{description}</p>}
-      {action && <Button onClick={action.onClick}>{action.label}</Button>}
+      {action && (
+        <div className="mt-4">
+          {typeof action === "object" && "label" in action ? (
+            <Button onClick={action.onClick}>{action.label}</Button>
+          ) : (
+            action
+          )}
+        </div>
+      )}
     </div>
   );
 }
