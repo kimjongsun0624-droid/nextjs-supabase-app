@@ -66,7 +66,7 @@ export function EventCard({
                   <h3 className="line-clamp-1 font-semibold">{event.title}</h3>
                   {showStatus && getStatusBadge(event.status)}
                 </div>
-                <div className="mt-1 flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="text-muted-foreground mt-1 flex items-center gap-4 text-sm">
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
                     {formatDate(event.event_date)}
@@ -83,9 +83,9 @@ export function EventCard({
                       {getInitials(event.host.name)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="text-sm text-muted-foreground">{event.host.name}</span>
+                  <span className="text-muted-foreground text-sm">{event.host.name}</span>
                 </div>
-                <span className="flex items-center gap-1 text-sm text-muted-foreground">
+                <span className="text-muted-foreground flex items-center gap-1 text-sm">
                   <Users className="h-3 w-3" />
                   {event.participant_count}
                 </span>
@@ -122,13 +122,13 @@ export function EventCard({
 
         {/* 설명 */}
         {event.description && (
-          <p className="line-clamp-2 text-sm text-muted-foreground">{event.description}</p>
+          <p className="text-muted-foreground line-clamp-2 text-sm">{event.description}</p>
         )}
       </CardHeader>
 
       <CardContent className="space-y-4">
         {/* 날짜 및 장소 */}
-        <div className="space-y-2 text-sm text-muted-foreground">
+        <div className="text-muted-foreground space-y-2 text-sm">
           <div className="flex items-center gap-2">
             <Calendar className="h-4 w-4" />
             <span>{formatDate(event.event_date)}</span>
@@ -148,11 +148,11 @@ export function EventCard({
             </Avatar>
             <div>
               <p className="text-sm font-medium">{event.host.name}</p>
-              <p className="text-xs text-muted-foreground">호스트</p>
+              <p className="text-muted-foreground text-xs">호스트</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 text-muted-foreground">
+          <div className="text-muted-foreground flex items-center gap-1">
             <Users className="h-4 w-4" />
             <span className="text-sm font-medium">{event.participant_count}명</span>
           </div>

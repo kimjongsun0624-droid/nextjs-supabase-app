@@ -35,12 +35,12 @@ export function StatCard({ title, value, icon: Icon, change, unit }: StatCardPro
     <Card>
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-sm font-medium">{title}</CardTitle>
-        <Icon className="h-4 w-4 text-muted-foreground" />
+        <Icon className="text-muted-foreground h-4 w-4" />
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">
           {value.toLocaleString()}
-          {unit && <span className="text-base font-normal text-muted-foreground"> {unit}</span>}
+          {unit && <span className="text-muted-foreground text-base font-normal"> {unit}</span>}
         </div>
         {change !== undefined && (
           <p

@@ -78,7 +78,7 @@ export default function AdminDashboardPage() {
                 <EventCard key={event.id} event={event} variant="compact" showStatus />
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">최근 이벤트가 없습니다.</p>
+              <p className="text-muted-foreground text-sm">최근 이벤트가 없습니다.</p>
             )}
           </CardContent>
         </Card>
@@ -103,12 +103,12 @@ export default function AdminDashboardPage() {
                   </Avatar>
                   <div className="flex-1">
                     <p className="text-sm font-medium">{user.name}</p>
-                    <p className="text-xs text-muted-foreground">{user.email}</p>
+                    <p className="text-muted-foreground text-xs">{user.email}</p>
                   </div>
                 </div>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">최근 가입한 사용자가 없습니다.</p>
+              <p className="text-muted-foreground text-sm">최근 가입한 사용자가 없습니다.</p>
             )}
           </CardContent>
         </Card>

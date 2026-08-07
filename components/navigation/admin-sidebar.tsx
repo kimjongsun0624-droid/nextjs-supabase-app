@@ -42,7 +42,7 @@ export function AdminSidebar() {
               key={item.href}
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-gray-800 ${
-                active ? "border-l-4 border-primary bg-gray-800" : ""
+                active ? "border-primary border-l-4 bg-gray-800" : ""
               }`}
             >
               <Icon className="h-5 w-5" />

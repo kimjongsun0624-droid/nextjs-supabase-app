@@ -97,7 +97,7 @@ export default function EditEventPage() {
   if (isLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
       </div>
     );
   }
@@ -113,7 +113,7 @@ export default function EditEventPage() {
         </Link>
         <div>
           <h1 className="text-2xl font-bold">이벤트 수정</h1>
-          <p className="text-sm text-muted-foreground">이벤트 정보를 수정하세요</p>
+          <p className="text-muted-foreground text-sm">이벤트 정보를 수정하세요</p>
         </div>
       </div>
 

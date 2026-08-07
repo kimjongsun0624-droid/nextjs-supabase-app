@@ -60,7 +60,7 @@ export default async function JoinPage({ params }: PageProps) {
       <Card className="overflow-hidden">
         {/* 커버 이미지 */}
         {event.cover_image_url && (
-          <div className="relative h-48 w-full bg-muted">
+          <div className="bg-muted relative h-48 w-full">
             <Image
               src={event.cover_image_url}
               alt={event.title}
@@ -77,32 +77,32 @@ export default async function JoinPage({ params }: PageProps) {
 
         <CardContent className="space-y-4">
           {/* 설명 */}
-          <p className="leading-relaxed text-muted-foreground">{event.description}</p>
+          <p className="text-muted-foreground leading-relaxed">{event.description}</p>
 
           {/* 이벤트 정보 */}
           <div className="space-y-3 pt-2">
             {/* 날짜 */}
             <div className="flex items-center gap-3 text-sm">
-              <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <Calendar className="text-muted-foreground h-4 w-4 shrink-0" />
               <span>{formatDate(event.event_date)}</span>
             </div>
 
             {/* 장소 */}
             <div className="flex items-center gap-3 text-sm">
-              <MapPin className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <MapPin className="text-muted-foreground h-4 w-4 shrink-0" />
               <span>{event.location}</span>
             </div>
 
             {/* 참여자 수 */}
             <div className="flex items-center gap-3 text-sm">
-              <Users className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <Users className="text-muted-foreground h-4 w-4 shrink-0" />
               <span>참여자 {event.participant_count}명</span>
             </div>
           </div>
 
           {/* 호스트 정보 */}
           <div className="flex items-center gap-3 border-t pt-4">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-muted">
+            <div className="bg-muted relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
               {event.host.avatar_url ? (
                 <Image
                   src={event.host.avatar_url}
@@ -111,14 +111,14 @@ export default async function JoinPage({ params }: PageProps) {
                   className="object-cover"
                 />
               ) : (
-                <div className="flex h-full w-full items-center justify-center bg-primary/10 text-sm font-semibold text-primary">
+                <div className="bg-primary/10 text-primary flex h-full w-full items-center justify-center text-sm font-semibold">
                   {event.host.name.charAt(0).toUpperCase()}
                 </div>
               )}
             </div>
             <div>
               <p className="text-sm font-medium">{event.host.name}</p>
-              <p className="text-xs text-muted-foreground">호스트</p>
+              <p className="text-muted-foreground text-xs">호스트</p>
             </div>
           </div>
 

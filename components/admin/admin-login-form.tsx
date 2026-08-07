@@ -117,7 +117,7 @@ export function AdminLoginForm({ className, ...props }: React.ComponentPropsWith
                   <span className="w-full border-t" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-muted-foreground">또는</span>
+                  <span className="bg-background text-muted-foreground px-2">또는</span>
                 </div>
               </div>
 
@@ -158,7 +158,7 @@ export function AdminLoginForm({ className, ...props }: React.ComponentPropsWith
           </form>
 
           {/* Phase 2 안내 메시지 */}
-          <p className="mt-4 text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-4 text-center text-sm">
             Phase 2: 더미 로그인 (어떤 값이든 입력 가능)
           </p>
         </CardContent>

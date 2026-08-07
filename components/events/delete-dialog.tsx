@@ -40,19 +40,19 @@ export function DeleteDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <AlertTriangle className="h-6 w-6 text-destructive" />
+            <AlertTriangle className="text-destructive h-6 w-6" />
             <DialogTitle>이벤트 삭제</DialogTitle>
           </div>
           <DialogDescription>정말로 이벤트를 삭제하시겠습니까?</DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-md bg-muted p-4">
-          <p className="text-sm text-muted-foreground">삭제할 이벤트:</p>
+        <div className="bg-muted rounded-md p-4">
+          <p className="text-muted-foreground text-sm">삭제할 이벤트:</p>
           <p className="mt-1 font-semibold">{eventTitle}</p>
         </div>
 
-        <div className="rounded-md border border-destructive/50 bg-destructive/10 p-3">
-          <p className="text-sm text-destructive">
+        <div className="border-destructive/50 bg-destructive/10 rounded-md border p-3">
+          <p className="text-destructive text-sm">
             ⚠️ 이 작업은 되돌릴 수 없습니다. 모든 참여자 정보도 함께 삭제됩니다.
           </p>
         </div>

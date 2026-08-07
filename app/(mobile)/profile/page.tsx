@@ -39,7 +39,7 @@ export default async function ProfilePage() {
             </Avatar>
             <div className="flex-1">
               <h1 className="text-2xl font-bold">{user.name}</h1>
-              <p className="text-sm text-muted-foreground">{user.email}</p>
+              <p className="text-muted-foreground text-sm">{user.email}</p>
             </div>
           </div>
         </CardContent>
@@ -50,18 +50,18 @@ export default async function ProfilePage() {
         {/* 만든 이벤트 수 */}
         <Card>
           <CardContent className="flex flex-col items-center justify-center p-6">
-            <Calendar className="mb-2 h-8 w-8 text-primary" />
+            <Calendar className="text-primary mb-2 h-8 w-8" />
             <p className="text-3xl font-bold">{hostedEvents.length}</p>
-            <p className="text-sm text-muted-foreground">만든 이벤트</p>
+            <p className="text-muted-foreground text-sm">만든 이벤트</p>
           </CardContent>
         </Card>
 
         {/* 참여한 이벤트 수 */}
         <Card>
           <CardContent className="flex flex-col items-center justify-center p-6">
-            <Users className="mb-2 h-8 w-8 text-primary" />
+            <Users className="text-primary mb-2 h-8 w-8" />
             <p className="text-3xl font-bold">{participatingEvents.length}</p>
-            <p className="text-sm text-muted-foreground">참여한 이벤트</p>
+            <p className="text-muted-foreground text-sm">참여한 이벤트</p>
           </CardContent>
         </Card>
       </div>

@@ -95,7 +95,7 @@ export default function AdminUsersPage() {
         <CardContent className="flex flex-col gap-4 md:flex-row">
           {/* 검색 입력 */}
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <Input
               placeholder="이름 또는 이메일로 검색..."
               value={searchQuery}
@@ -183,7 +183,7 @@ export default function AdminUsersPage() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">
+                    <TableCell colSpan={7} className="text-muted-foreground h-24 text-center">
                       검색 결과가 없습니다.
                     </TableCell>
                   </TableRow>

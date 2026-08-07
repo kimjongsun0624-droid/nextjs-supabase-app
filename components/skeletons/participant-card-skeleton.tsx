@@ -35,7 +35,7 @@ export function ParticipantCardSkeleton({ size = "md" }: { size?: "sm" | "md" | 
   const styles = sizeStyles[size];
 
   return (
-    <div className={cn("flex items-center rounded-lg border bg-card", styles.container)}>
+    <div className={cn("bg-card flex items-center rounded-lg border", styles.container)}>
       {/* 아바타 스켈레톤 */}
       <Skeleton className={cn(styles.avatar, "rounded-full")} />
 

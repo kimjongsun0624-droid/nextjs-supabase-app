@@ -74,7 +74,7 @@ export function ParticipantCard({
   return (
     <div
       className={cn(
-        "flex items-center rounded-lg border bg-card transition-colors hover:bg-accent",
+        "bg-card hover:bg-accent flex items-center rounded-lg border transition-colors",
         styles.container
       )}
     >

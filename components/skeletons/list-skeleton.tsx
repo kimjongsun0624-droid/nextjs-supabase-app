@@ -13,7 +13,7 @@ export function ListSkeleton({ count = 3, className }: { count?: number; classNa
   return (
     <div className={className}>
       {Array.from({ length: count }).map((_, index) => (
-        <div key={index} className="flex items-start gap-4 rounded-lg border bg-card p-4">
+        <div key={index} className="bg-card flex items-start gap-4 rounded-lg border p-4">
           {/* 아이콘/이미지 영역 */}
           <Skeleton className="h-12 w-12 flex-shrink-0 rounded-md" />
 

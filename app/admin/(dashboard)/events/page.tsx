@@ -89,7 +89,7 @@ export default function AdminEventsPage() {
         <CardContent className="flex flex-col gap-4 md:flex-row">
           {/* 검색 입력 */}
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
             <Input
               placeholder="제목 또는 초대 코드로 검색..."
               value={searchQuery}
@@ -145,7 +145,7 @@ export default function AdminEventsPage() {
                     <TableRow key={event.id}>
                       <TableCell className="font-medium">{event.title}</TableCell>
                       <TableCell>
-                        <code className="rounded bg-muted px-2 py-1 text-sm">
+                        <code className="bg-muted rounded px-2 py-1 text-sm">
                           {event.invite_code}
                         </code>
                       </TableCell>
@@ -159,14 +159,14 @@ export default function AdminEventsPage() {
                           size="sm"
                           onClick={() => handleDelete(event.id, event.title)}
                         >
-                          <Trash2 className="h-4 w-4 text-destructive" />
+                          <Trash2 className="text-destructive h-4 w-4" />
                         </Button>
                       </TableCell>
                     </TableRow>
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={7} className="h-24 text-center text-muted-foreground">
+                    <TableCell colSpan={7} className="text-muted-foreground h-24 text-center">
                       검색 결과가 없습니다.
                     </TableCell>
                   </TableRow>

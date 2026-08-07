@@ -71,7 +71,7 @@ export function EventForm() {
         </Link>
         <div>
           <h1 className="text-2xl font-bold">새 이벤트 만들기</h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             새로운 이벤트를 만들고 사람들을 초대하세요
           </p>
         </div>

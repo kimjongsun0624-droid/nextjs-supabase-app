@@ -34,7 +34,7 @@ export default async function EventsPage() {
       {/* 헤더 */}
       <div>
         <h1 className="text-2xl font-bold">내 이벤트</h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-1 text-sm">
           참여하거나 호스팅하는 이벤트를 관리하세요
         </p>
       </div>
@@ -90,7 +90,7 @@ export default async function EventsPage() {
       {showFAB && (
         <Link
           href="/events/new"
-          className="fixed bottom-20 right-4 z-10"
+          className="fixed right-4 bottom-20 z-10"
           aria-label="이벤트 만들기"
         >
           <Button size="lg" className="h-14 w-14 rounded-full shadow-lg">

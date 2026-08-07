@@ -46,7 +46,7 @@ export function EventCardSkeleton({ variant = "default" }: { variant?: "default"
 
   // Default variant
   return (
-    <Card className="overflow-hidden border-border bg-card">
+    <Card className="border-border bg-card overflow-hidden">
       {/* 커버 이미지 스켈레톤 */}
       <Skeleton className="h-48 w-full rounded-none" />
 

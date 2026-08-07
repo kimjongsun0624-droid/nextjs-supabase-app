@@ -78,7 +78,7 @@ export default function EventDetailPage() {
   if (isLoading || !event) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
       </div>
     );
   }
@@ -148,25 +148,25 @@ export default function EventDetailPage() {
       <Card>
         <CardContent className="space-y-4 pt-6">
           <div className="flex items-start gap-3">
-            <Calendar className="mt-0.5 h-5 w-5 text-muted-foreground" />
+            <Calendar className="text-muted-foreground mt-0.5 h-5 w-5" />
             <div>
-              <p className="text-sm text-muted-foreground">날짜 및 시간</p>
+              <p className="text-muted-foreground text-sm">날짜 및 시간</p>
               <p className="font-medium">{formatDate(event.event_date)}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <MapPin className="mt-0.5 h-5 w-5 text-muted-foreground" />
+            <MapPin className="text-muted-foreground mt-0.5 h-5 w-5" />
             <div>
-              <p className="text-sm text-muted-foreground">장소</p>
+              <p className="text-muted-foreground text-sm">장소</p>
               <p className="font-medium">{event.location}</p>
             </div>
           </div>
 
           <div className="flex items-start gap-3">
-            <Users className="mt-0.5 h-5 w-5 text-muted-foreground" />
+            <Users className="text-muted-foreground mt-0.5 h-5 w-5" />
             <div>
-              <p className="text-sm text-muted-foreground">참여자</p>
+              <p className="text-muted-foreground text-sm">참여자</p>
               <p className="font-medium">{event.participant_count}명 참여</p>
             </div>
           </div>
@@ -177,13 +177,13 @@ export default function EventDetailPage() {
       <Card>
         <CardContent className="pt-6">
           <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">초대 코드</p>
+            <p className="text-muted-foreground text-sm">초대 코드</p>
             <div className="flex items-center gap-2">
-              <code className="flex-1 rounded-md bg-muted px-3 py-2 font-mono text-sm">
+              <code className="bg-muted flex-1 rounded-md px-3 py-2 font-mono text-sm">
                 {event.invite_code}
               </code>
             </div>
-            <p className="text-xs text-muted-foreground">이 코드로 다른 사람을 초대할 수 있어요</p>
+            <p className="text-muted-foreground text-xs">이 코드로 다른 사람을 초대할 수 있어요</p>
           </div>
         </CardContent>
       </Card>

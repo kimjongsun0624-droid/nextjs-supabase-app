@@ -23,7 +23,7 @@ export function MobileNav() {
   };
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 mx-auto h-16 max-w-md border-t bg-background">
+    <nav className="bg-background fixed inset-x-0 bottom-0 z-50 mx-auto h-16 max-w-md border-t">
       <div className="flex h-full items-center justify-around">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -38,7 +38,7 @@ export function MobileNav() {
               <Icon className={`h-5 w-5 ${active ? "text-primary" : "text-muted-foreground"}`} />
               <span
                 className={`text-xs ${
-                  active ? "font-semibold text-primary" : "text-muted-foreground"
+                  active ? "text-primary font-semibold" : "text-muted-foreground"
                 }`}
               >
                 {item.label}
