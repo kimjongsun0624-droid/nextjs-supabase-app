@@ -130,7 +130,7 @@ export function getEventTableRows(): EventTableRow[] {
 
     return {
       ...event,
-      host_name: host?.name || "알 수 없음",
+      host_name: host?.full_name || "알 수 없음",
       participant_count: participantCount,
     };
   });

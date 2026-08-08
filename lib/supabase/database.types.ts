@@ -8,27 +8,125 @@ export type Database = {
   };
   public: {
     Tables: {
+      event_participants: {
+        Row: {
+          event_id: string;
+          id: string;
+          joined_at: string;
+          role: string;
+          user_id: string;
+        };
+        Insert: {
+          event_id: string;
+          id?: string;
+          joined_at?: string;
+          role: string;
+          user_id: string;
+        };
+        Update: {
+          event_id?: string;
+          id?: string;
+          joined_at?: string;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "event_participants_event_id_fkey";
+            columns: ["event_id"];
+            isOneToOne: false;
+            referencedRelation: "events";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "event_participants_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      events: {
+        Row: {
+          cover_image_url: string | null;
+          created_at: string;
+          created_by: string;
+          description: string | null;
+          event_date: string;
+          id: string;
+          invite_code: string;
+          location: string;
+          status: string;
+          title: string;
+          updated_at: string;
+        };
+        Insert: {
+          cover_image_url?: string | null;
+          created_at?: string;
+          created_by: string;
+          description?: string | null;
+          event_date: string;
+          id?: string;
+          invite_code: string;
+          location: string;
+          status?: string;
+          title: string;
+          updated_at?: string;
+        };
+        Update: {
+          cover_image_url?: string | null;
+          created_at?: string;
+          created_by?: string;
+          description?: string | null;
+          event_date?: string;
+          id?: string;
+          invite_code?: string;
+          location?: string;
+          status?: string;
+          title?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "events_created_by_fkey";
+            columns: ["created_by"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
+          created_at: string;
+          email: string | null;
           full_name: string | null;
           id: string;
+          role: string;
           updated_at: string | null;
           username: string | null;
           website: string | null;
         };
         Insert: {
           avatar_url?: string | null;
+          created_at?: string;
+          email?: string | null;
           full_name?: string | null;
           id: string;
+          role?: string;
           updated_at?: string | null;
           username?: string | null;
           website?: string | null;
         };
         Update: {
           avatar_url?: string | null;
+          created_at?: string;
+          email?: string | null;
           full_name?: string | null;
           id?: string;
+          role?: string;
           updated_at?: string | null;
           username?: string | null;
           website?: string | null;

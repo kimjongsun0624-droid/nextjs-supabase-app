@@ -98,11 +98,11 @@ export default function AdminDashboardPage() {
               recentUsers.map((user) => (
                 <div key={user.id} className="flex items-center gap-3">
                   <Avatar>
-                    <AvatarImage src={user.avatar_url || undefined} alt={user.name} />
-                    <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                    <AvatarImage src={user.avatar_url ?? undefined} alt={user.full_name ?? ""} />
+                    <AvatarFallback>{getInitials(user.full_name)}</AvatarFallback>
                   </Avatar>
                   <div className="flex-1">
-                    <p className="text-sm font-medium">{user.name}</p>
+                    <p className="text-sm font-medium">{user.full_name}</p>
                     <p className="text-muted-foreground text-xs">{user.email}</p>
                   </div>
                 </div>

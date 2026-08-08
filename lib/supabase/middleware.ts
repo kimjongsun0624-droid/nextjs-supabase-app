@@ -45,12 +45,54 @@ export async function updateSession(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const user = data?.claims;
 
+  // Check if accessing admin routes
+  if (request.nextUrl.pathname.startsWith("/admin")) {
+    // Allow access to admin login page
+    if (request.nextUrl.pathname === "/admin/login") {
+      return supabaseResponse;
+    }
+
+    // Check if user is authenticated
+    if (!user) {
+      console.log("no user, redirecting to admin login page");
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      return NextResponse.redirect(url);
+    }
+
+    // Check if user has admin role
+    const { data: profile, error } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.sub)
+      .single();
+
+    console.log("Admin check - user.sub:", user.sub);
+    console.log("Admin check - profile:", profile);
+    console.log("Admin check - error:", error);
+
+    if (error) {
+      console.error("Error fetching profile:", error);
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      return NextResponse.redirect(url);
+    }
+
+    if (profile?.role !== "admin") {
+      console.log("user is not admin, redirecting to home page. role:", profile?.role);
+      const url = request.nextUrl.clone();
+      url.pathname = "/";
+      return NextResponse.redirect(url);
+    }
+
+    console.log("Admin access granted");
+  }
+
   if (
     request.nextUrl.pathname !== "/" &&
     !user &&
     !request.nextUrl.pathname.startsWith("/login") &&
-    !request.nextUrl.pathname.startsWith("/auth") &&
-    !request.nextUrl.pathname.startsWith("/admin")
+    !request.nextUrl.pathname.startsWith("/auth")
   ) {
     // no user, potentially respond by redirecting the user to the login page
     console.log("no user, redirecting to login page");

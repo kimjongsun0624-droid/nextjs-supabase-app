@@ -78,12 +78,15 @@ export function EventCard({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Avatar className="h-6 w-6">
-                    <AvatarImage src={event.host.avatar_url || undefined} alt={event.host.name} />
+                    <AvatarImage
+                      src={event.host.avatar_url ?? undefined}
+                      alt={event.host.full_name ?? ""}
+                    />
                     <AvatarFallback className="text-xs">
-                      {getInitials(event.host.name)}
+                      {getInitials(event.host.full_name)}
                     </AvatarFallback>
                   </Avatar>
-                  <span className="text-muted-foreground text-sm">{event.host.name}</span>
+                  <span className="text-muted-foreground text-sm">{event.host.full_name}</span>
                 </div>
                 <span className="text-muted-foreground flex items-center gap-1 text-sm">
                   <Users className="h-3 w-3" />
@@ -143,11 +146,16 @@ export function EventCard({
         <div className="flex items-center justify-between border-t pt-4">
           <div className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src={event.host.avatar_url || undefined} alt={event.host.name} />
-              <AvatarFallback className="text-xs">{getInitials(event.host.name)}</AvatarFallback>
+              <AvatarImage
+                src={event.host.avatar_url ?? undefined}
+                alt={event.host.full_name ?? ""}
+              />
+              <AvatarFallback className="text-xs">
+                {getInitials(event.host.full_name)}
+              </AvatarFallback>
             </Avatar>
             <div>
-              <p className="text-sm font-medium">{event.host.name}</p>
+              <p className="text-sm font-medium">{event.host.full_name}</p>
               <p className="text-muted-foreground text-xs">호스트</p>
             </div>
           </div>

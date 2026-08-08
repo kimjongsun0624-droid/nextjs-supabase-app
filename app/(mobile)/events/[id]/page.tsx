@@ -199,13 +199,13 @@ export default function EventDetailPage() {
                   <div className="flex items-center gap-3">
                     <Avatar>
                       <AvatarImage
-                        src={participant.user.avatar_url || undefined}
-                        alt={participant.user.name}
+                        src={participant.user.avatar_url ?? undefined}
+                        alt={participant.user.full_name ?? ""}
                       />
-                      <AvatarFallback>{getInitials(participant.user.name)}</AvatarFallback>
+                      <AvatarFallback>{getInitials(participant.user.full_name)}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-medium">{participant.user.name}</p>
+                      <p className="font-medium">{participant.user.full_name}</p>
                     </div>
                   </div>
                   {participant.role === "host" && <Badge variant="secondary">호스트</Badge>}

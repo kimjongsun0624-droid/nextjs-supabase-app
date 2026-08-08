@@ -53,7 +53,7 @@ export default async function JoinPage({ params }: PageProps) {
       {/* 헤더 */}
       <div className="mb-8 text-center">
         <h1 className="mb-2 text-2xl font-bold">이벤트 초대</h1>
-        <p className="text-muted-foreground">{event.host.name}님이 초대했습니다</p>
+        <p className="text-muted-foreground">{event.host.full_name}님이 초대했습니다</p>
       </div>
 
       {/* 이벤트 미리보기 카드 */}
@@ -106,18 +106,18 @@ export default async function JoinPage({ params }: PageProps) {
               {event.host.avatar_url ? (
                 <Image
                   src={event.host.avatar_url}
-                  alt={event.host.name}
+                  alt={event.host.full_name ?? ""}
                   fill
                   className="object-cover"
                 />
               ) : (
                 <div className="bg-primary/10 text-primary flex h-full w-full items-center justify-center text-sm font-semibold">
-                  {event.host.name.charAt(0).toUpperCase()}
+                  {event.host.full_name?.charAt(0).toUpperCase() || "?"}
                 </div>
               )}
             </div>
             <div>
-              <p className="text-sm font-medium">{event.host.name}</p>
+              <p className="text-sm font-medium">{event.host.full_name}</p>
               <p className="text-muted-foreground text-xs">호스트</p>
             </div>
           </div>

@@ -1,8 +1,10 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { getUserById, getUserHostedEvents, getUserEvents } from "@/lib/data";
 import { getInitials } from "@/lib/utils/format";
-import { Calendar, Users } from "lucide-react";
+import { Calendar, Users, LogOut } from "lucide-react";
+import { signOut } from "@/app/actions/auth";
 
 /**
  * 프로필 페이지 (Server Component)
@@ -34,11 +36,11 @@ export default async function ProfilePage() {
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src={user.avatar_url || undefined} alt={user.name} />
-              <AvatarFallback className="text-2xl">{getInitials(user.name)}</AvatarFallback>
+              <AvatarImage src={user.avatar_url ?? undefined} alt={user.full_name ?? ""} />
+              <AvatarFallback className="text-2xl">{getInitials(user.full_name)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
-              <h1 className="text-2xl font-bold">{user.name}</h1>
+              <h1 className="text-2xl font-bold">{user.full_name}</h1>
               <p className="text-muted-foreground text-sm">{user.email}</p>
             </div>
           </div>
@@ -84,6 +86,18 @@ export default async function ProfilePage() {
               </div>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* 로그아웃 버튼 */}
+      <Card>
+        <CardContent className="pt-6">
+          <form action={signOut}>
+            <Button type="submit" variant="destructive" className="w-full" size="lg">
+              <LogOut className="mr-2 h-5 w-5" />
+              로그아웃
+            </Button>
+          </form>
         </CardContent>
       </Card>
     </div>

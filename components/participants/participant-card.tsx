@@ -2,6 +2,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import type { ParticipantCardProps } from "@/lib/types/components";
 import { cn } from "@/lib/utils";
+import { getInitials } from "@/lib/utils/format";
 
 /**
  * 참여자 카드 컴포넌트
@@ -18,16 +19,6 @@ export function ParticipantCard({
   showRole = true,
   size = "md",
 }: ParticipantCardProps) {
-  // 이름 이니셜 추출
-  const getInitials = (name: string) => {
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .join("")
-      .toUpperCase()
-      .slice(0, 2);
-  };
-
   // 역할 배지
   const getRoleBadge = (role: string) => {
     if (role === "host") {
@@ -80,16 +71,19 @@ export function ParticipantCard({
     >
       {/* 아바타 */}
       <Avatar className={styles.avatar}>
-        <AvatarImage src={participant.user.avatar_url || undefined} alt={participant.user.name} />
+        <AvatarImage
+          src={participant.user.avatar_url ?? undefined}
+          alt={participant.user.full_name ?? ""}
+        />
         <AvatarFallback className={styles.avatarText}>
-          {getInitials(participant.user.name)}
+          {getInitials(participant.user.full_name)}
         </AvatarFallback>
       </Avatar>
 
       {/* 정보 */}
       <div className="flex flex-1 items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate font-medium", styles.name)}>{participant.user.name}</p>
+          <p className={cn("truncate font-medium", styles.name)}>{participant.user.full_name}</p>
           {showRole && (
             <p className={cn("text-muted-foreground", styles.role)}>
               {participant.role === "host" ? "호스트" : "참여자"}

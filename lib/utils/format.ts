@@ -50,15 +50,16 @@ export function formatDateShort(dateString: string): string {
  * 한글: 성+이름 첫 글자 (예: "김민준" → "김민")
  * 영문: 각 단어의 첫 글자 (예: "John Doe" → "JD")
  *
- * @param name - 사용자 이름
+ * @param name - 사용자 이름 (null 허용)
  * @returns 최대 2자리의 이니셜 문자열
  *
  * @example
  * getInitials("김민준") // => "김민"
  * getInitials("John Doe") // => "JD"
  * getInitials("A") // => "A"
+ * getInitials(null) // => ""
  */
-export function getInitials(name: string): string {
+export function getInitials(name: string | null): string {
   if (!name || name.trim().length === 0) {
     return "";
   }

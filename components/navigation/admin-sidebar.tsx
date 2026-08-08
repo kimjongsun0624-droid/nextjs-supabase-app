@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTransition } from "react";
 import { LayoutDashboard, Calendar, Users, BarChart3, LogOut } from "lucide-react";
+import { signOut } from "@/app/actions/auth";
 
 interface MenuItem {
   label: string;
@@ -19,8 +21,15 @@ const menuItems: MenuItem[] = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const [isPending, startTransition] = useTransition();
 
   const isActive = (path: string) => pathname === path;
+
+  const handleSignOut = () => {
+    startTransition(async () => {
+      await signOut();
+    });
+  };
 
   return (
     <aside className="flex min-h-screen w-60 flex-col bg-gray-900 text-white">
@@ -55,14 +64,12 @@ export function AdminSidebar() {
       {/* 로그아웃 버튼 */}
       <div className="border-t border-gray-800 p-4">
         <button
-          className="flex w-full items-center gap-3 rounded px-4 py-3 transition-colors hover:bg-gray-800"
-          onClick={() => {
-            // Phase 3에서 로그아웃 기능 구현
-            console.log("로그아웃");
-          }}
+          className="flex w-full items-center gap-3 rounded px-4 py-3 transition-colors hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={handleSignOut}
+          disabled={isPending}
         >
           <LogOut className="h-5 w-5" />
-          <span>로그아웃</span>
+          <span>{isPending ? "로그아웃 중..." : "로그아웃"}</span>
         </button>
       </div>
     </aside>

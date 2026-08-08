@@ -51,8 +51,8 @@ export default function AdminUsersPage() {
     return users
       .filter(
         (user) =>
-          user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          user.email.toLowerCase().includes(searchQuery.toLowerCase())
+          user.full_name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          user.email?.toLowerCase().includes(searchQuery.toLowerCase())
       )
       .filter((user) => roleFilter === "all" || user.role === roleFilter);
   }, [users, searchQuery, roleFilter]);
@@ -149,10 +149,13 @@ export default function AdminUsersPage() {
                       <TableCell>
                         <div className="flex items-center gap-3">
                           <Avatar>
-                            <AvatarImage src={user.avatar_url || undefined} alt={user.name} />
-                            <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
+                            <AvatarImage
+                              src={user.avatar_url ?? undefined}
+                              alt={user.full_name ?? ""}
+                            />
+                            <AvatarFallback>{getInitials(user.full_name)}</AvatarFallback>
                           </Avatar>
-                          <span className="font-medium">{user.name}</span>
+                          <span className="font-medium">{user.full_name}</span>
                         </div>
                       </TableCell>
                       <TableCell>{user.email}</TableCell>

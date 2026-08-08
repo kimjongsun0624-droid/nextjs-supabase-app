@@ -1,364 +1,266 @@
 {
   "tasks": [
     {
-      "id": "519d19e2-3dd7-4112-ba6a-db4096c7ba58",
-      "name": "패키지 설치 및 공통 유틸리티 리팩토링",
-      "description": "Recharts와 shadcn/ui Table 컴포넌트를 설치하고, 날짜 포맷팅 및 이니셜 추출 유틸리티를 lib/utils/format.ts로 이동하여 전역에서 재사용 가능하도록 리팩토링합니다. 기존 EventCard 컴포넌트도 새 유틸리티 함수를 사용하도록 수정합니다.",
-      "notes": "EventCard는 이미 프로젝트에서 사용 중이므로 리팩토링 후 기존 페이지들이 정상 작동하는지 반드시 확인해야 합니다.",
-      "status": "completed",
+      "id": "f68d5e91-db8f-4a97-9b8f-f35feb94cdb8",
+      "name": "공통 타입 정의 및 유틸리티 함수 구현",
+      "description": "Server Actions의 반환 타입과 초대 코드 생성 유틸리티를 구현합니다. 이 작업은 모든 Server Actions의 기반이 되므로 최우선으로 진행해야 합니다.",
+      "notes": "shrimp-rules.md 규칙 준수: 경로 별칭(@/*), 한국어 주석, TypeScript 엄격 모드. 이 작업은 의존성이 없으므로 독립적으로 진행 가능합니다.",
+      "status": "pending",
       "dependencies": [],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:36:00.111Z",
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
       "relatedFiles": [
         {
-          "path": "package.json",
-          "type": "TO_MODIFY",
-          "description": "Recharts 의존성 추가"
-        },
-        {
-          "path": "lib/utils/format.ts",
+          "path": "lib/types/forms.ts",
           "type": "CREATE",
-          "description": "새로 생성할 유틸리티 파일"
+          "description": "Server Actions 반환 타입 정의"
         },
         {
-          "path": "components/events/event-card.tsx",
-          "type": "TO_MODIFY",
-          "description": "유틸리티 함수를 외부 import로 교체"
-        },
-        {
-          "path": "components/ui/table.tsx",
+          "path": "lib/utils/invite-code.ts",
           "type": "CREATE",
-          "description": "shadcn/ui로 자동 생성됨"
-        }
-      ],
-      "implementationGuide": "1. 패키지 설치:\\n   npm install recharts\\n   npx shadcn@latest add table\\n\\n2. lib/utils/format.ts 파일 생성 및 유틸리티 함수 추가:\\n   - formatDate(dateString, options?): 날짜를 한국어 형식으로 포맷\\n   - formatDateShort(dateString): 짧은 날짜 형식 (YYYY-MM-DD)\\n   - getInitials(name): 이름에서 이니셜 추출\\n\\n3. components/events/event-card.tsx 리팩토링:\\n   - 기존 내부 formatDate, getInitials 함수 제거\\n   - @/lib/utils/format에서 import하여 사용\\n\\n4. 검증:\\n   - EventCard가 정상 작동하는지 확인\\n   - npm run typecheck 실행",
-      "verificationCriteria": "1. Recharts 패키지가 package.json에 추가됨\\n2. components/ui/table.tsx 파일이 생성됨\\n3. lib/utils/format.ts 파일이 생성되고 3개 함수 export됨\\n4. EventCard가 새 유틸리티 함수를 사용하도록 수정됨\\n5. 기존 페이지들 (이벤트 목록 등)이 정상 작동함\\n6. npm run typecheck 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 1 완료: 모든 요구사항 충족\n\n**완료 항목:**\n1. ✅ Recharts 패키지 설치 완료 (v3.2.1)\n2. ✅ shadcn/ui Table 컴포넌트 생성 완료 (components/ui/table.tsx)\n3. ✅ lib/utils/format.ts에 3개 유틸리티 함수 구현:\n   - formatDate: 한국어 형식 날짜 포맷팅\n   - formatDateShort: YYYY-MM-DD 형식 포맷팅 (신규 추가)\n   - getInitials: 이니셜 추출\n4. ✅ EventCard 컴포넌트 리팩토링:\n   - 내부 formatDate, getInitials 함수 제거\n   - @/lib/utils/format에서 import하여 사용\n5. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- 모든 함수에 JSDoc 주석 및 예제 포함\n- 한글 주석, 영어 변수명 규칙 준수\n- 기존 EventCard 컴포넌트 정상 작동 보장",
-      "completedAt": "2025-10-14T08:36:00.109Z"
-    },
-    {
-      "id": "b9f45d07-f5e9-4200-b77a-af9ff9d65080",
-      "name": "관리자 더미 데이터 생성",
-      "description": "관리자 페이지에서 사용할 더미 데이터를 lib/data/admin.ts에 생성합니다. 대시보드 KPI 지표, 차트용 시계열 데이터, 이벤트/사용자 테이블 확장 데이터를 포함합니다.",
-      "notes": "lib/types/admin.ts에 이미 필요한 타입들이 정의되어 있으므로 해당 타입을 import하여 사용합니다.",
-      "status": "completed",
-      "dependencies": [
-        {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
-        }
-      ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:37:12.003Z",
-      "relatedFiles": [
-        {
-          "path": "lib/data/admin.ts",
-          "type": "CREATE",
-          "description": "관리자 더미 데이터 파일"
+          "description": "초대 코드 생성 유틸리티"
         },
         {
-          "path": "lib/data/index.ts",
-          "type": "TO_MODIFY",
-          "description": "admin export 추가"
-        },
-        {
-          "path": "lib/types/admin.ts",
+          "path": "lib/supabase/database.types.ts",
           "type": "REFERENCE",
-          "description": "이미 정의된 타입 참조"
+          "description": "Supabase 타입 참조"
+        }
+      ],
+      "implementationGuide": "1. lib/types/forms.ts 파일 생성:\n   - ActionResult<T> 타입 정의 (success, message, data, errors 필드)\n   - 예시: type ActionResult<T = unknown> = { success: boolean; message: string; data?: T; errors?: Record<string, string[]> }\n\n2. lib/utils/invite-code.ts 파일 생성:\n   - generateUniqueInviteCode(supabase: SupabaseClient): Promise<string> 함수\n   - 로직:\n     a. 6자리 대문자 영숫자 랜덤 생성 (chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789')\n     b. Supabase에서 중복 체크 (events 테이블, invite_code 컬럼)\n     c. 중복 없으면 반환, 있으면 재시도 (최대 10회)\n     d. 10회 실패 시 에러 throw\n   - 타입: import { SupabaseClient } from '@supabase/supabase-js'\n\n3. 타입 안전성 검증:\n   - ActionResult 사용 예시 주석 추가\n   - generateUniqueInviteCode JSDoc 주석 추가",
+      "verificationCriteria": "1. lib/types/forms.ts에 ActionResult<T> 타입이 올바르게 정의되었는가?\n2. lib/utils/invite-code.ts의 generateUniqueInviteCode 함수가 6자리 대문자 영숫자를 생성하는가?\n3. 중복 체크 로직이 Supabase 쿼리를 사용하는가?\n4. 최대 10회 시도 후 에러를 throw하는가?\n5. npm run typecheck 통과\n6. JSDoc 주석이 한국어로 작성되었는가?",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
+    },
+    {
+      "id": "601cc56b-640a-44c8-9b82-ae187075ae81",
+      "name": "이벤트 생성 Server Action 구현",
+      "description": "이벤트 생성 API를 Next.js 15.5.3 Server Actions 패턴으로 구현합니다. 인증 확인, 서버 사이드 검증, 초대 코드 자동 생성, 주최자 자동 참여자 추가를 포함합니다.",
+      "notes": "shrimp-rules.md 규칙 1.2 엄격 준수: Supabase 클라이언트를 함수 내부에서 매번 새로 생성. 전역 변수 사용 금지. Next.js 15.5.3 async request APIs 패턴 준수.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "f68d5e91-db8f-4a97-9b8f-f35feb94cdb8"
+        }
+      ],
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
+      "relatedFiles": [
+        {
+          "path": "app/actions/events.ts",
+          "type": "CREATE",
+          "description": "이벤트 CRUD Server Actions"
         },
         {
-          "path": "lib/data/events.ts",
+          "path": "lib/schemas/event.ts",
           "type": "REFERENCE",
-          "description": "기존 이벤트 데이터 참조"
+          "description": "이벤트 스키마 (eventFormSchema)"
         },
         {
-          "path": "lib/data/users.ts",
+          "path": "lib/supabase/server.ts",
+          "type": "DEPENDENCY",
+          "description": "Supabase 서버 클라이언트"
+        },
+        {
+          "path": "lib/utils/invite-code.ts",
+          "type": "DEPENDENCY",
+          "description": "초대 코드 생성 유틸리티"
+        },
+        {
+          "path": "lib/types/forms.ts",
+          "type": "DEPENDENCY",
+          "description": "ActionResult 타입"
+        }
+      ],
+      "implementationGuide": "1. app/actions/events.ts 파일 생성 (파일 최상단에 'use server' 지시어 필수)\n\n2. createEventAction 함수 구현:\n   // Pseudocode\n   export async function createEventAction(\n     prevState: ActionResult,\n     formData: FormData\n   ): Promise<ActionResult<{ id: string; invite_code: string }>> {\n     // A. Supabase 클라이언트 생성 (함수 내부에서)\n     const supabase = await createClient() // from '@/lib/supabase/server'\n     \n     // B. 인증 확인\n     const { data: { user } } = await supabase.auth.getUser()\n     if (!user) return { success: false, message: '로그인이 필요합니다' }\n     \n     // C. 서버 사이드 스키마 검증 (이중 검증)\n     const validatedFields = eventFormSchema.safeParse({\n       title: formData.get('title'),\n       description: formData.get('description'),\n       location: formData.get('location'),\n       event_date: formData.get('event_date'),\n       cover_image_url: formData.get('cover_image_url'),\n     })\n     \n     if (!validatedFields.success) {\n       return {\n         success: false,\n         message: '입력된 정보를 확인해주세요',\n         errors: validatedFields.error.flatten().fieldErrors,\n       }\n     }\n     \n     // D. 초대 코드 생성 (중복 체크 포함)\n     const invite_code = await generateUniqueInviteCode(supabase)\n     \n     // E. 이벤트 생성\n     const { data: event, error } = await supabase\n       .from('events')\n       .insert({\n         ...validatedFields.data,\n         invite_code,\n         created_by: user.id,\n         status: 'upcoming',\n       })\n       .select()\n       .single()\n     \n     if (error) {\n       return { success: false, message: '이벤트 생성에 실패했습니다' }\n     }\n     \n     // F. 주최자를 참여자로 자동 추가 (role: 'host')\n     await supabase.from('event_participants').insert({\n       event_id: event.id,\n       user_id: user.id,\n       role: 'host',\n     })\n     \n     // G. 캐시 무효화\n     revalidatePath('/events')\n     \n     return {\n       success: true,\n       message: '이벤트가 생성되었습니다',\n       data: { id: event.id, invite_code: event.invite_code }\n     }\n   }\n\n3. import 문:\n   - import { createClient } from '@/lib/supabase/server'\n   - import { eventFormSchema } from '@/lib/schemas/event'\n   - import { generateUniqueInviteCode } from '@/lib/utils/invite-code'\n   - import { revalidatePath } from 'next/cache'\n   - import type { ActionResult } from '@/lib/types/forms'",
+      "verificationCriteria": "1. 'use server' 지시어가 파일 최상단에 있는가?\n2. Supabase 클라이언트를 함수 내부에서 매번 생성하는가? (전역 변수 X)\n3. 인증 확인 로직이 구현되었는가?\n4. eventFormSchema.safeParse로 서버 사이드 검증을 수행하는가?\n5. generateUniqueInviteCode로 초대 코드를 생성하는가?\n6. events 테이블에 insert 후 event_participants에 주최자를 추가하는가?\n7. revalidatePath('/events')로 캐시를 무효화하는가?\n8. ActionResult 타입을 반환하는가?\n9. npm run typecheck 통과",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
+    },
+    {
+      "id": "1cebfeb1-8090-46f0-bd6f-eb4ceb72b9b0",
+      "name": "이벤트 수정/삭제 Server Actions 구현",
+      "description": "이벤트 수정 및 삭제 API를 구현합니다. RLS 정책으로 주최자만 수정/삭제 가능하도록 권한을 검증합니다.",
+      "notes": "RLS 정책은 데이터베이스 레벨에서 이미 설정되어 있지만, 명확한 에러 메시지를 위해 애플리케이션 레벨에서도 권한 확인을 수행합니다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "601cc56b-640a-44c8-9b82-ae187075ae81"
+        }
+      ],
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
+      "relatedFiles": [
+        {
+          "path": "app/actions/events.ts",
+          "type": "TO_MODIFY",
+          "description": "updateEventAction, deleteEventAction 함수 추가"
+        },
+        {
+          "path": "lib/schemas/event.ts",
           "type": "REFERENCE",
-          "description": "기존 사용자 데이터 참조"
+          "description": "이벤트 스키마 재사용"
         }
       ],
-      "implementationGuide": "1. lib/data/admin.ts 파일 생성\\n\\n2. DashboardMetrics 더미 데이터 생성:\\n   - totalEvents: 20 (기존 dummyEvents 개수)\\n   - totalUsers: 10\\n   - ongoingEvents: 5\\n   - todayEvents: 2\\n   - weekEvents: 5\\n   - monthEvents: 10\\n   - avgParticipants: 8\\n\\n3. 차트용 시계열 데이터 생성 (30일치):\\n   - eventTrendData: ChartDataPoint[] (일별 이벤트 생성 수)\\n   - userTrendData: ChartDataPoint[] (일별 사용자 가입 수)\\n   - eventStatusData: { name: string; value: number }[] (상태별 분포)\\n   - topEventsData: { name: string; participants: number }[] (TOP 5)\\n\\n4. 테이블 확장 데이터 생성:\\n   - getEventTableRows(): EventTableRow[] 함수\\n     - dummyEvents + host_name + participant_count 추가\\n   - getUserTableRows(): UserTableRow[] 함수\\n     - dummyUsers + created_events_count + participated_events_count 추가\\n\\n5. lib/data/index.ts에 export 추가:\\n   export * from './admin';",
-      "verificationCriteria": "1. lib/data/admin.ts 파일이 생성됨\\n2. DashboardMetrics 객체가 export됨\\n3. 4가지 차트 데이터가 export됨 (event/user trend, status, top events)\\n4. getEventTableRows(), getUserTableRows() 함수가 export됨\\n5. lib/data/index.ts에서 admin 모듈 export됨\\n6. npm run typecheck 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 2 완료: 관리자 더미 데이터 생성 완료\n\n**완료 항목:**\n1. ✅ lib/data/admin.ts 파일 생성 완료\n2. ✅ DashboardMetrics 객체 export (8개 지표)\n3. ✅ 4가지 차트 데이터 export:\n   - eventTrendData: 30일 시계열 데이터\n   - userTrendData: 30일 시계열 데이터\n   - eventStatusData: 상태별 분포 (예정/진행중/종료)\n   - topEventsData: 인기 이벤트 TOP 5\n4. ✅ 테이블 함수 구현:\n   - getEventTableRows(): EventTableRow[] (호스트명, 참여자수 포함)\n   - getUserTableRows(): UserTableRow[] (이벤트 생성/참여 수 포함)\n5. ✅ lib/data/index.ts에서 admin 모듈 export 추가\n6. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- 기존 dummyEvents, dummyUsers 재사용\n- 타입 안전성 보장 (admin 타입 import 사용)\n- 실제 데이터처럼 보이도록 랜덤 값 적용\n- JSDoc 주석 완비",
-      "completedAt": "2025-10-14T08:37:12.001Z"
+      "implementationGuide": "1. app/actions/events.ts 파일에 함수 추가:\n\n// A. 이벤트 수정 함수\nexport async function updateEventAction(\n  eventId: string,\n  prevState: ActionResult,\n  formData: FormData\n): Promise<ActionResult> {\n  // Pseudocode\n  // 1. Supabase 클라이언트 생성\n  const supabase = await createClient()\n  \n  // 2. 인증 확인\n  const { data: { user } } = await supabase.auth.getUser()\n  if (!user) return { success: false, message: '로그인이 필요합니다' }\n  \n  // 3. 서버 사이드 검증\n  const validatedFields = eventFormSchema.safeParse({ ... })\n  if (!validatedFields.success) return { ... }\n  \n  // 4. 기존 이벤트 조회 (권한 확인)\n  const { data: event } = await supabase\n    .from('events')\n    .select('created_by')\n    .eq('id', eventId)\n    .single()\n  \n  if (!event) return { success: false, message: '이벤트를 찾을 수 없습니다' }\n  if (event.created_by !== user.id) {\n    return { success: false, message: '이벤트를 수정할 권한이 없습니다' }\n  }\n  \n  // 5. 이벤트 업데이트\n  const { error } = await supabase\n    .from('events')\n    .update(validatedFields.data)\n    .eq('id', eventId)\n  \n  if (error) return { success: false, message: '이벤트 수정에 실패했습니다' }\n  \n  // 6. 캐시 무효화\n  revalidatePath('/events')\n  revalidatePath(`/events/${eventId}`)\n  \n  return { success: true, message: '이벤트가 수정되었습니다' }\n}\n\n// B. 이벤트 삭제 함수\nexport async function deleteEventAction(\n  eventId: string\n): Promise<ActionResult> {\n  // Pseudocode\n  // 1. Supabase 클라이언트 생성\n  const supabase = await createClient()\n  \n  // 2. 인증 확인\n  const { data: { user } } = await supabase.auth.getUser()\n  if (!user) return { success: false, message: '로그인이 필요합니다' }\n  \n  // 3. 권한 확인\n  const { data: event } = await supabase\n    .from('events')\n    .select('created_by')\n    .eq('id', eventId)\n    .single()\n  \n  if (!event) return { success: false, message: '이벤트를 찾을 수 없습니다' }\n  if (event.created_by !== user.id) {\n    return { success: false, message: '이벤트를 삭제할 권한이 없습니다' }\n  }\n  \n  // 4. 이벤트 삭제 (event_participants는 CASCADE로 자동 삭제)\n  const { error } = await supabase\n    .from('events')\n    .delete()\n    .eq('id', eventId)\n  \n  if (error) return { success: false, message: '이벤트 삭제에 실패했습니다' }\n  \n  // 5. 캐시 무효화\n  revalidatePath('/events')\n  \n  return { success: true, message: '이벤트가 삭제되었습니다' }\n}",
+      "verificationCriteria": "1. updateEventAction 함수가 구현되었는가?\n2. deleteEventAction 함수가 구현되었는가?\n3. 두 함수 모두 권한 확인 로직(created_by === user.id)이 있는가?\n4. 권한 없을 때 사용자 친화적 에러 메시지를 반환하는가?\n5. revalidatePath로 적절한 경로의 캐시를 무효화하는가?\n6. npm run typecheck 통과",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
     },
     {
-      "id": "53bdf718-2d18-4c68-bff8-aeaba5b14430",
-      "name": "관리자 로그인 페이지 구현",
-      "description": "관리자 로그인 페이지를 React Hook Form + Zod 스키마로 구현합니다. Phase 2이므로 실제 인증은 하지 않고, 폼 제출 시 /admin/dashboard로 이동하는 더미 로그인을 구현합니다.",
-      "notes": "AdminSidebar는 app/admin/layout.tsx에 포함되어 있으므로, 로그인 페이지에서는 제외하기 위해 별도 레이아웃을 고려하거나 layout.tsx를 수정해야 할 수 있습니다. 또는 로그인 페이지를 /admin/login이 아닌 /auth/admin-login으로 이동하는 것도 고려할 수 있습니다.",
-      "status": "completed",
+      "id": "6768de0c-578d-4725-b77d-de8a201d03e4",
+      "name": "커버 이미지 업로드 Server Action 구현",
+      "description": "Supabase Storage를 활용한 커버 이미지 업로드 기능을 구현합니다. 파일 크기 및 타입 검증을 포함합니다.",
+      "notes": "Supabase Storage 버킷 'event-covers'는 Public 접근 권한으로 미리 생성되어 있어야 합니다. 파일명에 타임스탬프를 사용하여 중복을 방지합니다.",
+      "status": "pending",
       "dependencies": [
         {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
+          "taskId": "f68d5e91-db8f-4a97-9b8f-f35feb94cdb8"
         }
       ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:38:13.525Z",
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
       "relatedFiles": [
         {
-          "path": "app/admin/login/page.tsx",
-          "type": "TO_MODIFY",
-          "description": "로그인 페이지 구현"
-        },
-        {
-          "path": "components/ui/form.tsx",
-          "type": "DEPENDENCY",
-          "description": "React Hook Form 컴포넌트"
-        },
-        {
-          "path": "components/ui/input.tsx",
-          "type": "DEPENDENCY",
-          "description": "Input 컴포넌트"
-        },
-        {
-          "path": "components/ui/button.tsx",
-          "type": "DEPENDENCY",
-          "description": "Button 컴포넌트"
-        },
-        {
-          "path": "components/ui/card.tsx",
-          "type": "DEPENDENCY",
-          "description": "Card 컴포넌트"
-        }
-      ],
-      "implementationGuide": "1. app/admin/login/page.tsx를 Client Component로 수정:\\n   'use client' 추가\\n\\n2. Zod 스키마 정의:\\n   const loginSchema = z.object({\\n     email: z.string().email('올바른 이메일을 입력하세요'),\\n     password: z.string().min(6, '비밀번호는 최소 6자 이상이어야 합니다'),\\n   });\\n\\n3. React Hook Form 설정:\\n   const form = useForm<LoginFormData>({\\n     resolver: zodResolver(loginSchema),\\n     defaultValues: { email: '', password: '' },\\n   });\\n\\n4. 폼 제출 핸들러:\\n   const onSubmit = (data: LoginFormData) => {\\n     console.log('Admin login:', data);\\n     router.push('/admin/dashboard');\\n   };\\n\\n5. UI 구현:\\n   - 중앙 정렬 레이아웃 (flex items-center justify-center min-h-screen)\\n   - Card 컴포넌트로 로그인 폼 감싸기\\n   - Form, FormField 컴포넌트 사용\\n   - Input (email, password)\\n   - Button (제출)\\n   - 다크 모드 bg-gray-50 dark:bg-gray-900",
-      "verificationCriteria": "1. 로그인 페이지가 중앙 정렬로 렌더링됨\\n2. 이메일 유효성 검사 동작 (잘못된 이메일 입력 시 에러 메시지)\\n3. 비밀번호 최소 6자 검사 동작\\n4. 폼 제출 시 /admin/dashboard로 이동\\n5. 다크 모드에서 정상 표시\\n6. npm run check-all 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 3 완료: 관리자 로그인 페이지 구현 완료\n\n**완료 항목:**\n1. ✅ Client Component로 구현 ('use client' 추가)\n2. ✅ Zod 스키마 정의:\n   - 이메일 유효성 검사\n   - 비밀번호 최소 6자 검증\n3. ✅ React Hook Form 설정 및 zodResolver 적용\n4. ✅ 폼 제출 시 /admin/dashboard로 이동하는 더미 로그인 구현\n5. ✅ UI 구현:\n   - 중앙 정렬 레이아웃 (flex items-center justify-center)\n   - Card 컴포넌트로 로그인 폼 감싸기\n   - Form, FormField 컴포넌트 사용\n   - Input (email, password)\n   - 다크 모드 지원 (bg-gray-50 dark:bg-gray-900)\n6. ✅ login/layout.tsx 추가로 AdminSidebar 제외\n7. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- JSDoc 주석 완비\n- 에러 메시지 한국어 처리\n- Phase 2 안내 메시지 포함\n- 접근성 고려 (FormLabel, placeholder)",
-      "completedAt": "2025-10-14T08:38:13.522Z"
-    },
-    {
-      "id": "0b5c0039-04a3-4baf-a992-397800357761",
-      "name": "관리자 대시보드 페이지 구현",
-      "description": "관리자 대시보드 메인 페이지를 구현합니다. 4개 KPI 카드, 최근 이벤트 목록, 최근 가입 사용자를 표시합니다. StatCard 컴포넌트를 생성하여 KPI 카드에 재사용합니다.",
-      "notes": "EventCard의 compact variant를 재사용하므로 의존성에 이전 작업이 필요합니다.",
-      "status": "completed",
-      "dependencies": [
-        {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
-        },
-        {
-          "taskId": "b9f45d07-f5e9-4200-b77a-af9ff9d65080"
-        }
-      ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:39:16.841Z",
-      "relatedFiles": [
-        {
-          "path": "components/admin/stat-card.tsx",
+          "path": "app/actions/upload.ts",
           "type": "CREATE",
-          "description": "KPI 카드 컴포넌트"
+          "description": "이미지 업로드 Server Action"
         },
         {
-          "path": "app/admin/dashboard/page.tsx",
-          "type": "TO_MODIFY",
-          "description": "대시보드 페이지 구현",
-          "lineStart": 1,
-          "lineEnd": 10
-        },
-        {
-          "path": "lib/data/admin.ts",
+          "path": "lib/supabase/server.ts",
           "type": "DEPENDENCY",
-          "description": "더미 데이터"
+          "description": "Supabase 서버 클라이언트"
         },
         {
-          "path": "components/events/event-card.tsx",
+          "path": "lib/types/forms.ts",
           "type": "DEPENDENCY",
-          "description": "EventCard compact variant 재사용"
+          "description": "ActionResult 타입"
         }
       ],
-      "implementationGuide": "1. components/admin/stat-card.tsx 컴포넌트 생성:\\n   interface StatCardProps {\\n     title: string;\\n     value: number;\\n     icon: LucideIcon;\\n     change?: number;\\n   }\\n   - Card 컴포넌트 사용\\n   - 아이콘 + 제목 (CardHeader)\\n   - 값 + 증감률 (CardContent)\\n   - 증감률이 양수면 녹색, 음수면 빨간색\\n\\n2. app/admin/dashboard/page.tsx 수정 (Server Component 유지):\\n   - lib/data/admin에서 dashboardMetrics import\\n   - 4개 KPI 카드: Grid 레이아웃 (grid-cols-1 md:grid-cols-2 lg:grid-cols-4)\\n     - 총 이벤트 (Calendar 아이콘)\\n     - 총 사용자 (Users 아이콘)\\n     - 진행 중 이벤트 (Activity 아이콘)\\n     - 이번 달 신규 (TrendingUp 아이콘)\\n\\n3. 최근 이벤트 섹션:\\n   - lib/data에서 dummyEvents import, 최신 3개만 slice\\n   - EventCard compact variant 재사용\\n   - \"모두 보기\" 버튼 → /admin/events\\n\\n4. 최근 가입 사용자 섹션:\\n   - lib/data에서 dummyUsers import, 최신 3명만 slice\\n   - Avatar + 이름 + 이메일 표시\\n   - Card 컴포넌트로 감싸기",
-      "verificationCriteria": "1. 대시보드가 렌더링되고 4개 KPI 카드가 Grid 레이아웃으로 표시됨\\n2. 각 KPI 카드에 아이콘, 값, 증감률이 표시됨\\n3. 최근 이벤트 3개가 EventCard compact variant로 표시됨\\n4. 최근 가입 사용자 3명이 Avatar와 함께 표시됨\\n5. 다크 모드에서 정상 표시\\n6. npm run check-all 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 4 완료: 관리자 대시보드 페이지 구현 완료\n\n**완료 항목:**\n1. ✅ StatCard 컴포넌트 생성 (components/admin/stat-card.tsx):\n   - 아이콘, 제목, 값, 증감률 표시\n   - 증감률 양수/음수에 따른 색상 변경\n   - 단위 표시 기능 추가\n2. ✅ 대시보드 페이지 구현 (Server Component 유지):\n   - 4개 KPI 카드 Grid 레이아웃 (총 이벤트, 총 사용자, 진행중, 이번달 신규)\n   - Lucide 아이콘 사용 (Calendar, Users, Activity, TrendingUp)\n3. ✅ 최근 이벤트 섹션:\n   - 최신 3개 이벤트 표시\n   - EventCard compact variant 재사용\n   - \"모두 보기\" 버튼 → /admin/events\n4. ✅ 최근 가입 사용자 섹션:\n   - 최신 3명 표시\n   - Avatar + 이름 + 이메일\n   - \"모두 보기\" 버튼 → /admin/users\n5. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- 반응형 레이아웃 (grid-cols-1 md:grid-cols-2 lg:grid-cols-4)\n- 다크 모드 지원\n- JSDoc 주석 완비\n- 데이터 정렬 (최신순)",
-      "completedAt": "2025-10-14T08:39:16.839Z"
+      "implementationGuide": "1. app/actions/upload.ts 파일 생성 ('use server' 지시어 필수)\n\n2. uploadCoverImageAction 함수 구현:\n// Pseudocode\nexport async function uploadCoverImageAction(\n  formData: FormData\n): Promise<ActionResult<{ url: string }>> {\n  // A. Supabase 클라이언트 생성\n  const supabase = await createClient()\n  \n  // B. 인증 확인\n  const { data: { user } } = await supabase.auth.getUser()\n  if (!user) return { success: false, message: '로그인이 필요합니다' }\n  \n  // C. 파일 추출\n  const file = formData.get('file') as File\n  if (!file) return { success: false, message: '파일을 선택해주세요' }\n  \n  // D. 파일 크기 검증 (5MB 이하)\n  const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5MB\n  if (file.size > MAX_FILE_SIZE) {\n    return { success: false, message: '파일 크기는 5MB 이하여야 합니다' }\n  }\n  \n  // E. 파일 타입 검증\n  const allowedTypes = ['image/jpeg', 'image/png', 'image/webp']\n  if (!allowedTypes.includes(file.type)) {\n    return {\n      success: false,\n      message: '지원하지 않는 파일 형식입니다 (JPEG, PNG, WebP만 가능)'\n    }\n  }\n  \n  // F. 파일명 생성 (타임스탬프 + 원본 파일명)\n  const fileName = `${Date.now()}-${file.name}`\n  \n  // G. Supabase Storage 업로드\n  const { data, error } = await supabase.storage\n    .from('event-covers')\n    .upload(fileName, file, {\n      cacheControl: '3600',\n      upsert: false\n    })\n  \n  if (error) {\n    return { success: false, message: '이미지 업로드에 실패했습니다' }\n  }\n  \n  // H. Public URL 생성\n  const { data: { publicUrl } } = supabase.storage\n    .from('event-covers')\n    .getPublicUrl(data.path)\n  \n  return {\n    success: true,\n    message: '이미지가 업로드되었습니다',\n    data: { url: publicUrl }\n  }\n}\n\n3. import 문:\n- import { createClient } from '@/lib/supabase/server'\n- import type { ActionResult } from '@/lib/types/forms'",
+      "verificationCriteria": "1. 'use server' 지시어가 파일 최상단에 있는가?\n2. 파일 크기 검증 (5MB 이하)이 구현되었는가?\n3. 파일 타입 검증 (JPEG, PNG, WebP)이 구현되었는가?\n4. Supabase Storage에 업로드하는가?\n5. Public URL을 생성하여 반환하는가?\n6. 사용자 친화적 에러 메시지를 반환하는가?\n7. npm run typecheck 통과",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
     },
     {
-      "id": "0424aae7-676a-4004-88cf-38d4e09bfa0c",
-      "name": "이벤트 관리 테이블 페이지 구현",
-      "description": "이벤트 관리 페이지를 구현합니다. 검색, 상태 필터, 테이블 표시, 삭제 기능을 포함합니다. Client Component로 구현하여 클라이언트 사이드 필터링을 지원합니다.",
-      "notes": "참여자 수는 현재 더미 데이터에 없으므로 0명으로 표시하거나, getEventTableRows()에서 participant_count를 추가할 수 있습니다.",
-      "status": "completed",
+      "id": "783aa6dd-3a87-40f0-bd24-315c49187c74",
+      "name": "EventForm 컴포넌트 Server Actions 연동",
+      "description": "기존 EventForm 컴포넌트를 수정하여 실제 Server Actions와 연동합니다. useActionState를 사용하여 폼 상태를 관리하고, 서버 에러를 폼 필드 에러로 동기화합니다.",
+      "notes": "기존 React Hook Form 검증은 유지하고, Server Actions를 추가로 연동합니다. 클라이언트 검증 + 서버 검증 이중 검증 구조를 유지합니다.",
+      "status": "pending",
       "dependencies": [
         {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
-        },
-        {
-          "taskId": "b9f45d07-f5e9-4200-b77a-af9ff9d65080"
+          "taskId": "601cc56b-640a-44c8-9b82-ae187075ae81"
         }
       ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:40:19.593Z",
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
       "relatedFiles": [
         {
-          "path": "app/admin/events/page.tsx",
+          "path": "components/events/event-form.tsx",
           "type": "TO_MODIFY",
-          "description": "이벤트 관리 페이지 구현"
+          "description": "Server Actions 연동",
+          "lineStart": 27,
+          "lineEnd": 59
         },
         {
-          "path": "components/ui/table.tsx",
+          "path": "app/actions/events.ts",
           "type": "DEPENDENCY",
-          "description": "Table 컴포넌트"
+          "description": "createEventAction 함수"
         },
         {
-          "path": "components/ui/input.tsx",
+          "path": "lib/types/forms.ts",
           "type": "DEPENDENCY",
-          "description": "검색 Input"
-        },
-        {
-          "path": "components/ui/select.tsx",
-          "type": "DEPENDENCY",
-          "description": "상태 필터 Select"
-        },
-        {
-          "path": "components/ui/badge.tsx",
-          "type": "DEPENDENCY",
-          "description": "상태 Badge"
-        },
-        {
-          "path": "lib/data/admin.ts",
-          "type": "DEPENDENCY",
-          "description": "getEventTableRows 함수"
-        },
-        {
-          "path": "lib/utils/format.ts",
-          "type": "DEPENDENCY",
-          "description": "formatDateShort 함수"
+          "description": "ActionResult 타입"
         }
       ],
-      "implementationGuide": "1. app/admin/events/page.tsx를 Client Component로 수정:\\n   'use client' 추가\\n\\n2. 상태 관리 (useState):\\n   - searchQuery: string\\n   - statusFilter: 'all' | 'upcoming' | 'ongoing' | 'ended'\\n   - events: Event[] (초기값 dummyEvents)\\n\\n3. 필터링 로직 (useMemo):\\n   const filteredEvents = useMemo(() => {\\n     return events\\n       .filter(e => e.title.includes(searchQuery) || e.invite_code.includes(searchQuery))\\n       .filter(e => statusFilter === 'all' || e.status === statusFilter);\\n   }, [events, searchQuery, statusFilter]);\\n\\n4. UI 구현:\\n   - 상단 툴바: Input (검색) + Select (상태 필터)\\n   - Table 컴포넌트:\\n     - 컬럼: 제목, 초대 코드, 날짜 (formatDateShort), 상태 (Badge), 참여자 수, 액션\\n     - 각 행에 삭제 버튼 (Trash2 아이콘)\\n   - 삭제 핸들러: confirm 다이얼로그 → setEvents로 상태에서 제거\\n\\n5. Badge 상태 매핑:\\n   - upcoming → Badge variant=\\\"default\\\"\\n   - ongoing → Badge variant=\\\"secondary\\\"\\n   - ended → Badge variant=\\\"outline\\\"",
-      "verificationCriteria": "1. 이벤트 관리 페이지가 렌더링되고 테이블에 이벤트 목록이 표시됨\\n2. 검색창에 제목 또는 초대 코드 입력 시 즉시 필터링됨\\n3. 상태 필터 변경 시 즉시 필터링됨\\n4. 각 이벤트의 상태가 올바른 색상의 Badge로 표시됨\\n5. 삭제 버튼 클릭 시 confirm 후 테이블에서 제거됨\\n6. 다크 모드에서 정상 표시\\n7. npm run check-all 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 5 완료: 이벤트 관리 테이블 페이지 구현 완료\n\n**완료 항목:**\n1. ✅ Client Component로 구현 ('use client' 추가)\n2. ✅ 상태 관리:\n   - events, searchQuery, statusFilter useState 구현\n3. ✅ 필터링 로직:\n   - useMemo로 최적화된 필터링\n   - 제목/초대코드 검색\n   - 상태별 필터 (all/upcoming/ongoing/ended)\n4. ✅ UI 구현:\n   - 검색 Input (Search 아이콘)\n   - 상태 Select 필터\n   - Table 컴포넌트 (7개 컬럼)\n   - Badge로 상태 표시 (variant별 색상)\n   - 삭제 버튼 (Trash2 아이콘, destructive 색상)\n5. ✅ 삭제 기능:\n   - confirm 다이얼로그\n   - setEvents로 상태 업데이트\n6. ✅ getEventTableRows() 사용 (호스트명, 참여자수 포함)\n7. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- 반응형 레이아웃 (flex-col md:flex-row)\n- 다크 모드 지원\n- 검색 결과 카운트 표시\n- 빈 결과 처리\n- JSDoc 주석 완비",
-      "completedAt": "2025-10-14T08:40:19.591Z"
+      "implementationGuide": "1. components/events/event-form.tsx 파일 수정:\n\n// A. import 추가\nimport { useActionState } from 'react'\nimport { createEventAction } from '@/app/actions/events'\nimport type { ActionResult } from '@/lib/types/forms'\n\n// B. useActionState 추가 (기존 useForm 유지)\nconst [state, formAction, isPending] = useActionState<ActionResult>(\n  createEventAction,\n  { success: false, message: '' }\n)\n\n// C. onSubmit 함수 수정\nconst onSubmit = async (data: EventFormData) => {\n  // FormData 객체 생성\n  const formData = new FormData()\n  Object.entries(data).forEach(([key, value]) => {\n    formData.append(key, String(value || ''))\n  })\n  \n  // Server Action 호출\n  formAction(formData)\n}\n\n// D. 서버 에러를 폼 필드 에러로 연동 (useEffect 추가)\nReact.useEffect(() => {\n  if (state.errors) {\n    Object.entries(state.errors).forEach(([field, messages]) => {\n      form.setError(field as keyof EventFormData, {\n        type: 'server',\n        message: messages[0],\n      })\n    })\n  }\n  \n  if (state.success) {\n    showSuccess(state.message)\n    router.push('/events')\n  }\n}, [state, form, router])\n\n// E. isSubmitting 변경\n// 기존: const isSubmitting = form.formState.isSubmitting\n// 변경: const isSubmitting = isPending || form.formState.isSubmitting\n\n// F. 전역 에러 메시지 표시 (기존 주석 처리된 부분 활성화)\n{state.message && !state.success && (\n  <div className=\"text-sm text-red-600\">\n    {state.message}\n  </div>\n)}",
+      "verificationCriteria": "1. useActionState가 올바르게 추가되었는가?\n2. onSubmit 함수가 FormData를 생성하여 formAction을 호출하는가?\n3. useEffect로 state.errors를 폼 필드 에러로 동기화하는가?\n4. state.success일 때 토스트 메시지와 라우터 이동이 동작하는가?\n5. isSubmitting이 isPending을 포함하는가?\n6. 전역 에러 메시지가 표시되는가?\n7. npm run typecheck 통과\n8. npm run build 성공",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
     },
     {
-      "id": "a2c77799-92cf-45ac-a1d0-6091e025d94d",
-      "name": "사용자 관리 테이블 페이지 구현",
-      "description": "사용자 관리 페이지를 구현합니다. 검색, 권한 필터, 테이블 표시, 권한 변경 UI를 포함합니다. 이벤트 관리 페이지와 유사한 패턴을 사용합니다.",
-      "notes": "이벤트 관리 페이지와 매우 유사한 구조이므로 패턴을 복제하여 빠르게 구현할 수 있습니다.",
-      "status": "completed",
-      "dependencies": [
-        {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
-        },
-        {
-          "taskId": "b9f45d07-f5e9-4200-b77a-af9ff9d65080"
-        },
-        {
-          "taskId": "0424aae7-676a-4004-88cf-38d4e09bfa0c"
-        }
-      ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:41:23.481Z",
+      "id": "2dafa78f-143e-4df9-a4ff-e89b76d4802c",
+      "name": "RLS 정책 작성 및 Supabase 적용",
+      "description": "Supabase 데이터베이스에 Row Level Security 정책을 작성하고 적용합니다. 주최자만 이벤트를 수정/삭제할 수 있도록 권한을 제한합니다.",
+      "notes": "Supabase Dashboard의 SQL Editor에서 실행합니다. 로컬 개발 환경에서는 Supabase CLI를 사용하여 마이그레이션 파일로 관리할 수 있습니다.",
+      "status": "pending",
+      "dependencies": [],
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
       "relatedFiles": [
         {
-          "path": "app/admin/users/page.tsx",
-          "type": "TO_MODIFY",
-          "description": "사용자 관리 페이지 구현"
+          "path": "supabase/migrations/",
+          "type": "CREATE",
+          "description": "RLS 정책 마이그레이션 파일 (선택사항)"
+        }
+      ],
+      "implementationGuide": "1. Supabase SQL Editor에서 다음 정책 작성:\n\n-- A. 이벤트 조회: 모든 인증된 사용자\nCREATE POLICY \"Anyone can view events\"\nON events FOR SELECT\nTO authenticated\nUSING (true);\n\n-- B. 이벤트 생성: 인증된 사용자 (자신의 ID로만 생성 가능)\nCREATE POLICY \"Authenticated users can create events\"\nON events FOR INSERT\nTO authenticated\nWITH CHECK (auth.uid() = created_by);\n\n-- C. 이벤트 수정: 주최자만 (created_by가 자신인 경우만)\nCREATE POLICY \"Hosts can update their events\"\nON events FOR UPDATE\nTO authenticated\nUSING (auth.uid() = created_by)\nWITH CHECK (auth.uid() = created_by);\n\n-- D. 이벤트 삭제: 주최자만\nCREATE POLICY \"Hosts can delete their events\"\nON events FOR DELETE\nTO authenticated\nUSING (auth.uid() = created_by);\n\n-- E. RLS 활성화 (아직 활성화되지 않은 경우)\nALTER TABLE events ENABLE ROW LEVEL SECURITY;\n\n2. event_participants 테이블 RLS 정책:\n\n-- A. 참여자 조회: 모든 인증된 사용자\nCREATE POLICY \"Anyone can view participants\"\nON event_participants FOR SELECT\nTO authenticated\nUSING (true);\n\n-- B. 참여자 추가: 인증된 사용자 (주최자는 자동 추가, 참여자는 초대 링크로)\nCREATE POLICY \"Hosts and participants can join\"\nON event_participants FOR INSERT\nTO authenticated\nWITH CHECK (auth.uid() = user_id);\n\n-- C. 참여자 삭제: 본인만 (탈퇴) 또는 주최자 (강제 퇴장)\nCREATE POLICY \"Users can leave or hosts can remove\"\nON event_participants FOR DELETE\nTO authenticated\nUSING (\n  auth.uid() = user_id OR\n  EXISTS (\n    SELECT 1 FROM events\n    WHERE events.id = event_participants.event_id\n    AND events.created_by = auth.uid()\n  )\n);\n\n-- D. RLS 활성화\nALTER TABLE event_participants ENABLE ROW LEVEL SECURITY;\n\n3. 인덱스 생성 (성능 최적화):\n\nCREATE INDEX idx_events_created_by ON events(created_by);\nCREATE INDEX idx_events_invite_code ON events(invite_code);\nCREATE INDEX idx_events_status ON events(status);\nCREATE INDEX idx_events_event_date ON events(event_date);\nCREATE INDEX idx_event_participants_event_id ON event_participants(event_id);\nCREATE INDEX idx_event_participants_user_id ON event_participants(user_id);",
+      "verificationCriteria": "1. events 테이블에 4개의 RLS 정책이 생성되었는가? (SELECT, INSERT, UPDATE, DELETE)\n2. event_participants 테이블에 3개의 RLS 정책이 생성되었는가?\n3. RLS가 활성화되었는가? (ENABLE ROW LEVEL SECURITY)\n4. 인덱스가 생성되었는가?\n5. Supabase Dashboard에서 정책을 확인할 수 있는가?\n6. 테스트: 다른 사용자가 생성한 이벤트를 수정/삭제 시도 시 실패하는가?",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
+    },
+    {
+      "id": "876c2bd6-f3dc-4b7c-a4db-ba7ab9dcc975",
+      "name": "이벤트 상태 자동 관리 DB Function 및 Cron 설정",
+      "description": "Supabase DB Function을 작성하여 이벤트 상태(upcoming → ongoing → ended)를 자동으로 업데이트하고, Cron Job으로 주기적으로 실행되도록 설정합니다.",
+      "notes": "pg_cron은 Supabase Pro 플랜 이상에서 사용 가능합니다. Free 플랜에서는 클라이언트 사이드 폴링이나 Vercel Cron Jobs를 대안으로 사용할 수 있습니다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "2dafa78f-143e-4df9-a4ff-e89b76d4802c"
+        }
+      ],
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
+      "relatedFiles": [
+        {
+          "path": "supabase/migrations/",
+          "type": "CREATE",
+          "description": "DB Function 마이그레이션 파일 (선택사항)"
+        }
+      ],
+      "implementationGuide": "1. Supabase SQL Editor에서 DB Function 작성:\n\n-- A. 이벤트 상태 업데이트 함수\nCREATE OR REPLACE FUNCTION update_event_status()\nRETURNS void AS $$\nBEGIN\n  -- Step 1: upcoming → ongoing (이벤트 날짜가 현재 시간 이전)\n  UPDATE events\n  SET status = 'ongoing', updated_at = NOW()\n  WHERE status = 'upcoming'\n  AND event_date <= NOW();\n  \n  -- Step 2: ongoing → ended (이벤트 날짜가 24시간 이전)\n  UPDATE events\n  SET status = 'ended', updated_at = NOW()\n  WHERE status = 'ongoing'\n  AND event_date <= NOW() - INTERVAL '24 hours';\nEND;\n$$ LANGUAGE plpgsql SECURITY DEFINER;\n\n2. Cron Job 설정 (pg_cron 확장 필요):\n\n-- A. pg_cron 확장 활성화 (이미 활성화되어 있을 수 있음)\nCREATE EXTENSION IF NOT EXISTS pg_cron;\n\n-- B. Cron Job 등록 (5분마다 실행)\nSELECT cron.schedule(\n  'update-event-status',    -- Job 이름\n  '*/5 * * * *',           -- Cron 표현식 (5분마다)\n  'SELECT update_event_status();' -- 실행할 쿼리\n);\n\n3. Cron Job 확인:\n\n-- 등록된 Cron Job 조회\nSELECT * FROM cron.job;\n\n-- Cron Job 실행 기록 조회\nSELECT * FROM cron.job_run_details ORDER BY start_time DESC LIMIT 10;\n\n4. 수동 테스트:\n\n-- 함수 직접 호출하여 테스트\nSELECT update_event_status();\n\n-- 상태 변경 확인\nSELECT id, title, status, event_date, updated_at FROM events;",
+      "verificationCriteria": "1. update_event_status() 함수가 생성되었는가?\n2. Cron Job이 등록되었는가? (cron.schedule)\n3. 5분마다 자동 실행되는가? (cron.job 테이블 확인)\n4. 수동 테스트 시 이벤트 상태가 올바르게 변경되는가?\n5. 로그를 확인할 수 있는가? (cron.job_run_details)",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
+    },
+    {
+      "id": "d556368b-a088-4f25-ac2d-716d5f0a458e",
+      "name": "Playwright MCP 테스트 시나리오 작성",
+      "description": "Playwright MCP를 활용하여 이벤트 CRUD 및 초대 링크 공유 기능의 E2E 테스트 시나리오를 작성합니다. ROADMAP.md의 필수 요구사항입니다.",
+      "notes": "실제 구현 시 Playwright MCP 도구를 사용하여 시나리오별로 테스트를 진행합니다. 스크린샷을 캡처하여 UI 변화를 확인하고, 에러 케이스도 반드시 테스트합니다.",
+      "status": "pending",
+      "dependencies": [
+        {
+          "taskId": "783aa6dd-3a87-40f0-bd24-315c49187c74"
         },
         {
-          "path": "components/ui/table.tsx",
-          "type": "DEPENDENCY",
-          "description": "Table 컴포넌트"
+          "taskId": "1cebfeb1-8090-46f0-bd6f-eb4ceb72b9b0"
         },
         {
-          "path": "components/ui/avatar.tsx",
-          "type": "DEPENDENCY",
-          "description": "Avatar 컴포넌트"
-        },
+          "taskId": "2dafa78f-143e-4df9-a4ff-e89b76d4802c"
+        }
+      ],
+      "createdAt": "2025-10-16T05:26:45.434Z",
+      "updatedAt": "2025-10-16T05:26:45.434Z",
+      "relatedFiles": [
         {
-          "path": "components/ui/badge.tsx",
-          "type": "DEPENDENCY",
-          "description": "권한 Badge"
-        },
-        {
-          "path": "components/ui/dropdown-menu.tsx",
-          "type": "DEPENDENCY",
-          "description": "권한 변경 드롭다운"
-        },
-        {
-          "path": "lib/data/admin.ts",
-          "type": "DEPENDENCY",
-          "description": "getUserTableRows 함수"
-        },
-        {
-          "path": "lib/utils/format.ts",
-          "type": "DEPENDENCY",
-          "description": "formatDateShort, getInitials 함수"
-        },
-        {
-          "path": "app/admin/events/page.tsx",
+          "path": "app/(mobile)/events/new/page.tsx",
           "type": "REFERENCE",
-          "description": "참조할 패턴"
+          "description": "이벤트 생성 페이지"
+        },
+        {
+          "path": "app/(mobile)/events/[id]/page.tsx",
+          "type": "REFERENCE",
+          "description": "이벤트 상세 페이지"
+        },
+        {
+          "path": "app/(mobile)/events/[id]/edit/page.tsx",
+          "type": "REFERENCE",
+          "description": "이벤트 수정 페이지"
+        },
+        {
+          "path": "components/events/share-dialog.tsx",
+          "type": "REFERENCE",
+          "description": "공유 Dialog 컴포넌트"
         }
       ],
-      "implementationGuide": "1. app/admin/users/page.tsx를 Client Component로 수정:\\n   'use client' 추가\\n\\n2. 상태 관리 (useState):\\n   - searchQuery: string\\n   - roleFilter: 'all' | 'user' | 'admin'\\n   - users: UserTableRow[] (초기값 getUserTableRows())\\n\\n3. 필터링 로직 (useMemo):\\n   const filteredUsers = useMemo(() => {\\n     return users\\n       .filter(u => u.name.includes(searchQuery) || u.email.includes(searchQuery))\\n       .filter(u => roleFilter === 'all' || u.role === roleFilter);\\n   }, [users, searchQuery, roleFilter]);\\n\\n4. UI 구현:\\n   - 상단 툴바: Input (검색) + Select (권한 필터)\\n   - Table 컴포넌트:\\n     - 컬럼: Avatar, 이름, 이메일, 권한 (Badge), 가입일, 생성 이벤트 수, 참여 이벤트 수, 액션\\n     - 권한 Badge: user → default, admin → destructive\\n   - 액션: 권한 변경 드롭다운 (더미 - setState로 role만 변경)\\n\\n5. 권한 변경 핸들러:\\n   const handleRoleChange = (userId: string, newRole: 'user' | 'admin') => {\\n     setUsers(prev => prev.map(u => u.id === userId ? { ...u, role: newRole } : u));\\n   };",
-      "verificationCriteria": "1. 사용자 관리 페이지가 렌더링되고 테이블에 사용자 목록이 표시됨\\n2. 검색창에 이름 또는 이메일 입력 시 즉시 필터링됨\\n3. 권한 필터 변경 시 즉시 필터링됨\\n4. 각 사용자의 Avatar와 권한 Badge가 표시됨\\n5. 권한 변경 드롭다운 클릭 시 role이 변경됨\\n6. 생성/참여 이벤트 수가 올바르게 표시됨\\n7. 다크 모드에서 정상 표시\\n8. npm run check-all 통과",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 6 완료: 사용자 관리 테이블 페이지 구현 완료\n\n**완료 항목:**\n1. ✅ Client Component로 구현 ('use client' 추가)\n2. ✅ 상태 관리:\n   - users, searchQuery, roleFilter useState 구현\n3. ✅ 필터링 로직:\n   - useMemo로 최적화된 필터링\n   - 이름/이메일 검색\n   - 권한별 필터 (all/user/admin)\n4. ✅ UI 구현:\n   - 검색 Input (Search 아이콘)\n   - 권한 Select 필터\n   - Table 컴포넌트 (7개 컬럼)\n   - Avatar + 이름 표시\n   - Badge로 권한 표시 (user: default, admin: destructive)\n   - 생성/참여 이벤트 수 표시\n5. ✅ 권한 변경 기능:\n   - DropdownMenu로 UI 구현\n   - 사용자/관리자로 변경 옵션\n   - handleRoleChange로 상태 업데이트\n6. ✅ getUserTableRows() 사용\n7. ✅ TypeScript 타입 체크 통과\n\n**구현 품질:**\n- 반응형 레이아웃\n- 다크 모드 지원\n- 검색 결과 카운트 표시\n- 빈 결과 처리\n- JSDoc 주석 완비",
-      "completedAt": "2025-10-14T08:41:23.478Z"
-    },
-    {
-      "id": "23903d08-b965-4ff6-a43f-9b326c6a40c8",
-      "name": "통계 분석 페이지 및 Recharts 차트 구현",
-      "description": "통계 분석 페이지를 구현하고, Recharts를 사용한 4개의 차트 컴포넌트를 생성합니다. 이벤트 생성 추이, 이벤트 상태 분포, 사용자 가입 추이, 인기 이벤트 TOP 5를 시각화합니다.",
-      "notes": "차트 컴포넌트를 별도 파일로 분리하면 코드 스플리팅과 재사용성이 향상됩니다.",
-      "status": "completed",
-      "dependencies": [
-        {
-          "taskId": "519d19e2-3dd7-4112-ba6a-db4096c7ba58"
-        },
-        {
-          "taskId": "b9f45d07-f5e9-4200-b77a-af9ff9d65080"
-        }
-      ],
-      "createdAt": "2025-10-14T08:23:59.088Z",
-      "updatedAt": "2025-10-14T08:44:09.144Z",
-      "relatedFiles": [
-        {
-          "path": "components/admin/charts/event-trend-chart.tsx",
-          "type": "CREATE",
-          "description": "이벤트 생성 추이 차트"
-        },
-        {
-          "path": "components/admin/charts/event-status-chart.tsx",
-          "type": "CREATE",
-          "description": "이벤트 상태 분포 차트"
-        },
-        {
-          "path": "components/admin/charts/user-trend-chart.tsx",
-          "type": "CREATE",
-          "description": "사용자 가입 추이 차트"
-        },
-        {
-          "path": "components/admin/charts/top-events-chart.tsx",
-          "type": "CREATE",
-          "description": "인기 이벤트 TOP 5 차트"
-        },
-        {
-          "path": "app/admin/stats/page.tsx",
-          "type": "TO_MODIFY",
-          "description": "통계 분석 페이지 구현"
-        },
-        {
-          "path": "lib/data/admin.ts",
-          "type": "DEPENDENCY",
-          "description": "차트 데이터"
-        },
-        {
-          "path": "components/ui/card.tsx",
-          "type": "DEPENDENCY",
-          "description": "차트를 감싸는 Card"
-        }
-      ],
-      "implementationGuide": "1. 차트 컴포넌트 생성 (components/admin/charts/):\\n\\n   a. event-trend-chart.tsx (LineChart):\\n      - Props: data (ChartDataPoint[])\\n      - ResponsiveContainer height={300}\\n      - XAxis dataKey=\\\"date\\\"\\n      - YAxis\\n      - Line stroke=\\\"hsl(var(--primary))\\\"\\n\\n   b. event-status-chart.tsx (PieChart):\\n      - Props: data ({ name, value }[])\\n      - PieChart + Pie dataKey=\\\"value\\\"\\n      - Cell로 색상 매핑\\n\\n   c. user-trend-chart.tsx (AreaChart):\\n      - Props: data (ChartDataPoint[])\\n      - AreaChart + Area fill=\\\"hsl(var(--primary))\\\"\\n\\n   d. top-events-chart.tsx (BarChart):\\n      - Props: data ({ name, participants }[])\\n      - BarChart + Bar dataKey=\\\"participants\\\"\\n\\n2. app/admin/stats/page.tsx 구현 (Server Component):\\n   - lib/data/admin에서 차트 데이터 import\\n   - Grid 레이아웃 (grid-cols-1 md:grid-cols-2 gap-6)\\n   - 각 차트를 Card로 감싸서 배치\\n   - CardHeader에 차트 제목\\n\\n3. 다크 모드 대응:\\n   - Recharts 색상을 Tailwind CSS 변수 사용 (hsl(var(--primary)))\\n   - CartesianGrid stroke를 다크 모드에서 적절한 색상으로",
-      "verificationCriteria": "1. 통계 분석 페이지가 렌더링되고 4개의 차트가 Grid 레이아웃으로 표시됨\\n2. LineChart (이벤트 추이)가 30일치 데이터로 정상 렌더링됨\\n3. PieChart (상태 분포)가 3개 상태로 정상 렌더링됨\\n4. AreaChart (사용자 추이)가 30일치 데이터로 정상 렌더링됨\\n5. BarChart (TOP 5)가 5개 이벤트로 정상 렌더링됨\\n6. 다크 모드에서 차트가 가독성 있게 표시됨\\n7. 반응형 레이아웃 (1024px 이상)\\n8. npm run check-all 통과\\n9. npm run build 성공",
-      "analysisResult": "Task 006: 관리자 데스크톱 페이지 UI 완성\n\n## 전체 목표\nGather 애플리케이션의 관리자 페이지 UI를 더미 데이터로 완성합니다. Phase 2 단계로 데이터베이스 연동 없이 전체 UI를 먼저 완성하여 요구사항을 확정합니다.\n\n## 기술 스택\n- Next.js 15 App Router\n- TypeScript\n- Tailwind CSS\n- shadcn/ui (new-york 스타일)\n- Recharts (신규 설치)\n- React Hook Form + Zod\n\n## 아키텍처 원칙\n- @/* 경로 별칭 사용 필수\n- Server Components 우선, 인터렉션 필요 시 Client Components\n- 파일명 kebab-case, 컴포넌트명 PascalCase\n- 주석 한국어, 변수명 영어\n- cn() 유틸리티로 Tailwind 클래스 관리\n- 다크 모드 지원 (dark: 접두사)\n\n## 기존 컴포넌트 재사용\n- EventCard (components/events/event-card.tsx): compact variant 재사용\n- Badge (components/ui/badge.tsx): 상태 및 권한 표시\n- lib/types/admin.ts: 관리자 타입 이미 정의됨\n\n## 검증 기준\n- TypeScript 타입 오류 없음\n- ESLint, Prettier 통과 (npm run check-all)\n- 빌드 성공 (npm run build)\n- 다크 모드 정상 작동\n- 1024px 이상 반응형 지원",
-      "summary": "✅ Task 7 완료: 통계 분석 페이지 및 Recharts 차트 구현 완료\n\n**완료 항목:**\n1. ✅ 4개 차트 컴포넌트 생성 (components/admin/charts/):\n   - EventTrendChart: LineChart로 이벤트 생성 추이 (30일)\n   - EventStatusChart: PieChart로 상태별 분포\n   - UserTrendChart: AreaChart로 사용자 가입 추이 (30일)\n   - TopEventsChart: BarChart로 인기 이벤트 TOP 5\n2. ✅ 통계 분석 페이지 구현 (Server Component):\n   - Grid 레이아웃 (grid-cols-1 md:grid-cols-2)\n   - 각 차트를 Card로 감싸기\n   - 차트 데이터 import 및 props 전달\n3. ✅ Recharts 설정:\n   - ResponsiveContainer로 반응형 지원\n   - Tailwind CSS 변수 사용 (hsl(var(--primary)))\n   - Tooltip 스타일 다크모드 대응\n   - CartesianGrid, XAxis, YAxis, Legend 구현\n4. ✅ TypeScript 타입 체크 통과\n5. ✅ 프로덕션 빌드 성공\n\n**구현 품질:**\n- Client Component로 차트 구현 ('use client')\n- JSDoc 주석 완비\n- 다크 모드 지원\n- 반응형 레이아웃\n- 코드 스플리팅 (별도 컴포넌트 파일)",
-      "completedAt": "2025-10-14T08:44:09.141Z"
+      "implementationGuide": "Playwright MCP 도구를 사용하여 다음 시나리오를 테스트합니다:\n\n## 테스트 시나리오 1: 이벤트 생성 플로우\n\n1. 브라우저 열기:\n   - mcp__playwright__browser_navigate to /auth/login\n\n2. 로그인:\n   - mcp__playwright__browser_snapshot (페이지 구조 확인)\n   - mcp__playwright__browser_type: 이메일 입력 필드에 test@example.com\n   - mcp__playwright__browser_type: 비밀번호 입력 필드에 password\n   - mcp__playwright__browser_click: 로그인 버튼\n\n3. 이벤트 생성 페이지 이동:\n   - mcp__playwright__browser_navigate to /events/new\n   - mcp__playwright__browser_snapshot (폼 확인)\n\n4. 폼 작성:\n   - mcp__playwright__browser_fill_form:\n     * title: \"테스트 이벤트\"\n     * location: \"강남역 스타벅스\"\n     * event_date: \"2025-12-31T18:00\"\n     * description: \"Playwright 테스트용 이벤트\"\n\n5. 제출:\n   - mcp__playwright__browser_click: 제출 버튼\n   - mcp__playwright__browser_wait_for: text=\"이벤트가 생성되었습니다\"\n\n6. 검증:\n   - URL이 /events로 리다이렉트되었는지 확인\n   - 생성된 이벤트가 목록에 표시되는지 확인\n   - mcp__playwright__browser_snapshot (최종 상태 캡처)\n\n## 테스트 시나리오 2: 초대 링크 공유\n\n1. 이벤트 상세 페이지 이동:\n   - mcp__playwright__browser_navigate to /events/[생성된 이벤트 ID]\n   - mcp__playwright__browser_snapshot\n\n2. 공유 버튼 클릭:\n   - mcp__playwright__browser_click: 공유 버튼\n   - mcp__playwright__browser_wait_for: Dialog 열림 확인\n\n3. 초대 코드 검증:\n   - mcp__playwright__browser_snapshot\n   - 초대 코드가 6자리 대문자 영숫자인지 확인 (정규식: ^[A-Z0-9]{6}$)\n\n4. 클립보드 복사:\n   - mcp__playwright__browser_click: 복사 버튼\n   - mcp__playwright__browser_wait_for: text=\"링크가 복사되었습니다\"\n\n5. 검증:\n   - 체크 아이콘이 표시되는지 확인\n   - 2초 후 원래 아이콘으로 돌아가는지 확인\n\n## 테스트 시나리오 3: 이벤트 수정\n\n1. 이벤트 수정 페이지 이동:\n   - mcp__playwright__browser_navigate to /events/[이벤트 ID]/edit\n\n2. 폼 수정:\n   - mcp__playwright__browser_fill_form:\n     * title: \"수정된 테스트 이벤트\"\n\n3. 제출:\n   - mcp__playwright__browser_click: 제출 버튼\n   - mcp__playwright__browser_wait_for: text=\"이벤트가 수정되었습니다\"\n\n4. 검증:\n   - 수정된 제목이 표시되는지 확인\n\n## 테스트 시나리오 4: 권한 검증 (다른 사용자)\n\n1. 로그아웃 및 다른 계정 로그인\n\n2. 수정 시도:\n   - mcp__playwright__browser_navigate to /events/[다른 사용자의 이벤트 ID]/edit\n   - 접근이 차단되거나 에러 메시지가 표시되는지 확인\n\n## 테스트 시나리오 5: 에러 케이스\n\n1. 필수 필드 누락:\n   - mcp__playwright__browser_navigate to /events/new\n   - mcp__playwright__browser_click: 제출 버튼 (필드 비움)\n   - 검증 메시지가 표시되는지 확인\n\n2. 과거 날짜 입력:\n   - event_date에 과거 날짜 입력\n   - \"이벤트 날짜는 현재 시간 이후여야 합니다\" 메시지 확인",
+      "verificationCriteria": "1. 시나리오 1 (이벤트 생성)이 성공하는가?\n2. 시나리오 2 (초대 링크 공유)에서 초대 코드가 6자리 대문자 영숫자인가?\n3. 시나리오 3 (이벤트 수정)이 성공하는가?\n4. 시나리오 4 (권한 검증)에서 다른 사용자의 접근이 차단되는가?\n5. 시나리오 5 (에러 케이스)에서 적절한 에러 메시지가 표시되는가?\n6. 모든 시나리오에서 스크린샷이 캡처되었는가?\n7. 테스트 실패 시 명확한 에러 메시지가 출력되는가?",
+      "analysisResult": "## Task 009: 이벤트 CRUD 및 초대 시스템 최종 목표\\n\\nNext.js 15.5.3 Server Actions를 활용하여 이벤트 생성/수정/삭제 API를 구현하고, 초대 코드 자동 생성, Supabase Storage 기반 이미지 업로드, Supabase RLS 권한 관리, 초대 링크 공유 시스템을 완성합니다.\\n\\n**핵심 원칙**:\\n- shrimp-rules.md 엄격 준수 (Supabase 클라이언트 패턴, 경로 별칭, 타입 안전성)\\n- 기존 컴포넌트 재사용 우선 (ShareDialog 등)\\n- React Hook Form + Zod 이중 검증\\n- 사용자 친화적 에러 메시지\\n- Playwright MCP 테스트 시나리오 필수"
     }
   ]
 }
