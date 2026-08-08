@@ -42,7 +42,11 @@ export function EventCard({
   if (variant === "compact") {
     return (
       <Card
-        className={cn("cursor-pointer transition-all hover:shadow-lg", "border-border bg-card")}
+        className={cn(
+          onClick ? "cursor-pointer" : "",
+          "transition-all hover:shadow-lg",
+          "border-border bg-card"
+        )}
         onClick={onClick}
       >
         <CardContent className="p-4">
@@ -104,7 +108,8 @@ export function EventCard({
   return (
     <Card
       className={cn(
-        "cursor-pointer overflow-hidden transition-all hover:shadow-lg",
+        onClick ? "cursor-pointer" : "",
+        "overflow-hidden transition-all hover:shadow-lg",
         "border-border bg-card"
       )}
       onClick={onClick}

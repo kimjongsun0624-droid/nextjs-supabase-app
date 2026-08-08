@@ -17,10 +17,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { eventFormSchema, type EventFormData } from "@/lib/schemas/event";
-import { showSuccess } from "@/lib/utils/toast";
+import { showSuccess, showError } from "@/lib/utils/toast";
+import { createEventAction } from "@/app/actions/events";
+import { CoverImageUpload } from "@/components/events/cover-image-upload";
 
 /**
- * 이벤트 생성/수정 폼 (Client Component)
+ * 이벤트 생성 폼 (Client Component)
  *
  * React Hook Form + Zod 검증을 사용한 이벤트 폼입니다.
  */
@@ -42,19 +44,37 @@ export function EventForm() {
   // 폼 제출 핸들러
   const onSubmit = async (data: EventFormData) => {
     try {
-      // Phase 2: API 호출 대신 console.log + 시뮬레이션
-      console.log("이벤트 생성 데이터:", data);
+      // FormData 객체 생성
+      const formData = new FormData();
+      formData.append("title", data.title);
+      formData.append("description", data.description || "");
+      formData.append("location", data.location);
+      formData.append("event_date", data.event_date);
+      formData.append("cover_image_url", data.cover_image_url || "");
 
-      // 1초 대기 (API 호출 시뮬레이션)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // Server Action 호출
+      const result = await createEventAction({ success: false, message: "" }, formData);
 
-      // 성공 토스트
-      showSuccess("이벤트가 생성되었습니다!");
-
-      // 이벤트 목록으로 이동
-      router.push("/events");
+      if (result.success) {
+        showSuccess(result.message);
+        router.push("/events");
+      } else {
+        showError(result.message);
+        // 필드별 에러가 있다면 react-hook-form에 설정
+        if (result.errors) {
+          Object.entries(result.errors).forEach(([field, messages]) => {
+            if (messages && messages.length > 0) {
+              form.setError(field as keyof EventFormData, {
+                type: "manual",
+                message: messages[0],
+              });
+            }
+          });
+        }
+      }
     } catch (error) {
       console.error("이벤트 생성 실패:", error);
+      showError("이벤트 생성 중 오류가 발생했습니다.");
     }
   };
 
@@ -145,20 +165,19 @@ export function EventForm() {
             )}
           />
 
-          {/* 커버 이미지 URL */}
+          {/* 커버 이미지 업로드 */}
           <FormField
             control={form.control}
             name="cover_image_url"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>커버 이미지 URL</FormLabel>
+                <FormLabel>커버 이미지 (선택)</FormLabel>
                 <FormControl>
-                  <Input
-                    type="url"
-                    placeholder="https://example.com/image.jpg"
-                    {...field}
-                    disabled={isSubmitting}
-                  />
+                  <div className="space-y-4">
+                    <CoverImageUpload form={form} disabled={isSubmitting} />
+                    {/* 숨겨진 URL 필드 (폼 검증용) */}
+                    <input type="hidden" {...field} />
+                  </div>
                 </FormControl>
                 <FormMessage />
               </FormItem>
