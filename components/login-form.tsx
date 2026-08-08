@@ -2,11 +2,13 @@
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
+import { getAuthErrorMessage } from "@/lib/utils/auth-errors";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SocialLoginButtons } from "@/components/social-login-buttons";
+import { showSuccess, showError } from "@/lib/utils/toast";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -30,10 +32,14 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
         password,
       });
       if (error) throw error;
-      // 로그인 성공 후 홈 페이지로 리다이렉트
+
+      // 로그인 성공
+      showSuccess("로그인되었습니다");
       router.push("/");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "오류가 발생했습니다");
+      const message = getAuthErrorMessage(error);
+      showError(message);
+      setError(message);
     } finally {
       setIsLoading(false);
     }

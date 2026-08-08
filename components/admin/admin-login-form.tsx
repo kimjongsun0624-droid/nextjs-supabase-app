@@ -2,10 +2,13 @@
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
+import { signInWithGoogle } from "@/lib/auth/oauth";
+import { getAuthErrorMessage } from "@/lib/utils/auth-errors";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { showSuccess, showError } from "@/lib/utils/toast";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -27,52 +30,64 @@ export function AdminLoginForm({ className, ...props }: React.ComponentPropsWith
    * 관리자 대시보드로 리다이렉트하도록 설정
    */
   const handleGoogleLogin = async () => {
-    const supabase = createClient();
     setIsGoogleLoading(true);
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback?next=/admin/dashboard`,
-        },
-      });
-
+      const { error } = await signInWithGoogle("/admin/dashboard");
       if (error) throw error;
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "인증 중 오류가 발생했습니다");
+      const errorMessage = getAuthErrorMessage(error);
+      setError(errorMessage);
+      showError(errorMessage);
       setIsGoogleLoading(false);
     }
   };
 
   /**
    * 이메일/비밀번호 로그인 핸들러
-   * Phase 2: 더미 로그인 (실제 인증 없이 대시보드로 이동)
+   * 실제 Supabase 인증 + 관리자 권한 확인
    */
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    const supabase = createClient();
     setIsLoading(true);
     setError(null);
 
-    // Phase 2: 간단한 validation만 수행
-    if (!email || !password) {
-      setError("이메일과 비밀번호를 입력해주세요");
-      setIsLoading(false);
-      return;
-    }
+    try {
+      // 1. Supabase 이메일/비밀번호 인증
+      const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
 
-    if (password.length < 6) {
-      setError("비밀번호는 최소 6자 이상이어야 합니다");
-      setIsLoading(false);
-      return;
-    }
+      if (authError) throw authError;
 
-    // 더미 로그인: 실제 인증 없이 대시보드로 이동
-    setTimeout(() => {
-      console.log("Admin login:", { email });
+      // 2. profiles 테이블에서 role 조회
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", authData.user.id)
+        .single();
+
+      if (profileError) throw profileError;
+
+      // 3. 관리자 권한 확인
+      if (profile.role !== "admin") {
+        await supabase.auth.signOut();
+        throw new Error("관리자 권한이 없습니다");
+      }
+
+      // 4. 로그인 성공
+      showSuccess("로그인되었습니다");
       router.push("/admin/dashboard");
-    }, 500);
+    } catch (error: unknown) {
+      const message = getAuthErrorMessage(error);
+      showError(message);
+      setError(message);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -156,11 +171,6 @@ export function AdminLoginForm({ className, ...props }: React.ComponentPropsWith
               </Button>
             </div>
           </form>
-
-          {/* Phase 2 안내 메시지 */}
-          <p className="text-muted-foreground mt-4 text-center text-sm">
-            Phase 2: 더미 로그인 (어떤 값이든 입력 가능)
-          </p>
         </CardContent>
       </Card>
     </div>

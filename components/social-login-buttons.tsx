@@ -1,6 +1,8 @@
 "use client";
 
-import { createClient } from "@/lib/supabase/client";
+import { signInWithGoogle } from "@/lib/auth/oauth";
+import { getAuthErrorMessage } from "@/lib/utils/auth-errors";
+import { showError } from "@/lib/utils/toast";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
@@ -13,21 +15,16 @@ export function SocialLoginButtons() {
   const [error, setError] = useState<string | null>(null);
 
   const handleGoogleLogin = async () => {
-    const supabase = createClient();
     setIsLoading(true);
     setError(null);
 
     try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
-        options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-
+      const { error } = await signInWithGoogle("/");
       if (error) throw error;
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "인증 중 오류가 발생했습니다");
+      const errorMessage = getAuthErrorMessage(error);
+      setError(errorMessage);
+      showError(errorMessage);
       setIsLoading(false);
     }
   };

@@ -2,6 +2,8 @@
 
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
+import { getAuthErrorMessage } from "@/lib/utils/auth-errors";
+import { showSuccess, showError } from "@/lib/utils/toast";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -25,24 +27,46 @@ export function SignUpForm({ className, ...props }: React.ComponentPropsWithoutR
     setIsLoading(true);
     setError(null);
 
+    // 비밀번호 확인 검증
     if (password !== repeatPassword) {
-      setError("비밀번호가 일치하지 않습니다");
+      const errorMsg = "비밀번호가 일치하지 않습니다";
+      setError(errorMsg);
+      showError(errorMsg);
       setIsLoading(false);
       return;
     }
 
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: {
           emailRedirectTo: `${window.location.origin}/`,
         },
       });
+
       if (error) throw error;
+
+      // 이미 가입된 사용자인 경우 체크
+      // Supabase는 보안상 이유로 이미 가입된 이메일로 signUp 시
+      // user: null, session: null을 반환 (에러를 반환하지 않음)
+      if (!data.user) {
+        const errorMsg = "이미 가입된 이메일 주소입니다. 로그인 페이지에서 로그인해주세요.";
+        setError(errorMsg);
+        showError(errorMsg);
+        setIsLoading(false);
+        return;
+      }
+
+      // 회원가입 성공
+      // - session이 있는 경우: 이메일 인증이 비활성화되어 즉시 로그인됨
+      // - session이 없는 경우: 이메일 인증이 필요함 (인증 이메일 발송됨)
+      showSuccess("회원가입이 완료되었습니다");
       router.push("/auth/sign-up-success");
     } catch (error: unknown) {
-      setError(error instanceof Error ? error.message : "오류가 발생했습니다");
+      const errorMessage = getAuthErrorMessage(error);
+      setError(errorMessage);
+      showError(errorMessage);
     } finally {
       setIsLoading(false);
     }
