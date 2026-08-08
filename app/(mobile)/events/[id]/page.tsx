@@ -1,90 +1,47 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
-import { Calendar, MapPin, Users, Edit, Share2, Trash2, Loader2 } from "lucide-react";
+import { redirect, notFound } from "next/navigation";
+import { Calendar, MapPin, Users, Edit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { ShareDialog } from "@/components/events/share-dialog";
-import { DeleteDialog } from "@/components/events/delete-dialog";
-import { getEventDetail, isUserHost } from "@/lib/data";
+import { EventActionButtons } from "@/components/events/event-action-buttons";
+import { getEventDetail, isUserHost } from "@/lib/queries/events";
 import { formatDate, getInitials } from "@/lib/utils/format";
-import { showSuccess } from "@/lib/utils/toast";
+import { createClient } from "@/lib/supabase/server";
+import type { ParticipantWithUser } from "@/lib/types/models";
 
 /**
- * 이벤트 상세 페이지 (Client Component)
+ * 이벤트 상세 페이지 (Server Component)
  *
  * 이벤트의 모든 정보를 표시하고, 호스트인 경우 수정/공유/삭제 버튼을 제공합니다.
- * Dialog 통합을 위해 Client Component로 변환되었습니다.
  */
-export default function EventDetailPage() {
-  const params = useParams();
-  const router = useRouter();
-  const id = params.id as string;
-  const currentUserId = "user-001"; // Phase 2: 하드코딩
+export default async function EventDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  // Next.js 15: params는 Promise 타입
+  const { id } = await params;
 
-  // 상태 관리
-  const [isLoading, setIsLoading] = useState(true);
-  const [event, setEvent] = useState<ReturnType<typeof getEventDetail>>(undefined);
-  const [shareDialogOpen, setShareDialogOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
+  // 인증 확인
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
-  // 이벤트 데이터 로드
-  useEffect(() => {
-    const loadEvent = () => {
-      const eventData = getEventDetail(id);
-      if (!eventData) {
-        router.push("/events");
-        return;
-      }
-      setEvent(eventData);
-      setIsLoading(false);
-    };
+  if (authError || !user) {
+    redirect("/auth/login");
+  }
 
-    loadEvent();
-  }, [id, router]);
+  // 이벤트 데이터 조회
+  const event = await getEventDetail(id);
 
-  // 삭제 핸들러
-  const handleDelete = async () => {
-    try {
-      setIsDeleting(true);
-
-      // Phase 2: API 호출 대신 console.log + 시뮬레이션
-      console.log("이벤트 삭제:", id);
-
-      // 1초 대기 (API 호출 시뮬레이션)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-
-      // 성공 토스트
-      showSuccess("이벤트가 삭제되었습니다!");
-
-      // Dialog 닫기
-      setDeleteDialogOpen(false);
-
-      // 이벤트 목록으로 이동
-      router.push("/events");
-    } catch (error) {
-      console.error("이벤트 삭제 실패:", error);
-      setIsDeleting(false);
-    }
-  };
-
-  // 로딩 중
-  if (isLoading || !event) {
-    return (
-      <div className="flex h-[50vh] items-center justify-center">
-        <Loader2 className="text-muted-foreground h-8 w-8 animate-spin" />
-      </div>
-    );
+  // 이벤트가 없으면 404 페이지로 처리
+  if (!event) {
+    notFound();
   }
 
   // 현재 사용자가 호스트인지 확인
-  const isHost = isUserHost(currentUserId, id);
+  const isHost = await isUserHost(user.id, id);
 
   // 상태별 배지
   const getStatusBadge = (status: string) => {
@@ -133,14 +90,11 @@ export default function EventDetailPage() {
               수정
             </Button>
           </Link>
-          <Button variant="outline" onClick={() => setShareDialogOpen(true)}>
-            <Share2 className="mr-2 h-4 w-4" />
-            공유
-          </Button>
-          <Button variant="outline" onClick={() => setDeleteDialogOpen(true)}>
-            <Trash2 className="mr-2 h-4 w-4" />
-            삭제
-          </Button>
+          <EventActionButtons
+            eventId={id}
+            eventTitle={event.title}
+            inviteCode={event.invite_code}
+          />
         </div>
       )}
 
@@ -194,7 +148,7 @@ export default function EventDetailPage() {
           <div className="space-y-4">
             <h2 className="font-semibold">참여자 목록</h2>
             <div className="space-y-3">
-              {event.participants.map((participant) => (
+              {event.participants.map((participant: ParticipantWithUser) => (
                 <div key={participant.id} className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Avatar>
@@ -215,23 +169,6 @@ export default function EventDetailPage() {
           </div>
         </CardContent>
       </Card>
-
-      {/* 공유 Dialog */}
-      <ShareDialog
-        open={shareDialogOpen}
-        onOpenChange={setShareDialogOpen}
-        inviteCode={event.invite_code}
-        eventTitle={event.title}
-      />
-
-      {/* 삭제 확인 Dialog */}
-      <DeleteDialog
-        open={deleteDialogOpen}
-        onOpenChange={setDeleteDialogOpen}
-        onConfirm={handleDelete}
-        eventTitle={event.title}
-        isDeleting={isDeleting}
-      />
     </div>
   );
 }

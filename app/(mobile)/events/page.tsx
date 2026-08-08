@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { EventCard } from "@/components/events/event-card";
-import { getUserHostedEvents, getUserEvents, getEventWithHost } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { getUserHostedEvents, getUserParticipatingEvents } from "@/lib/queries/events";
 
 /**
  * 이벤트 목록 페이지 (Server Component)
@@ -11,23 +13,24 @@ import { getUserHostedEvents, getUserEvents, getEventWithHost } from "@/lib/data
  * 현재 사용자가 만든 이벤트와 참여한 이벤트를 표시합니다.
  */
 export default async function EventsPage() {
-  // 현재 사용자 ID (Phase 2: 하드코딩)
-  const currentUserId = "user-001";
+  // A. 인증 확인
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
-  // 내가 만든 이벤트
-  const hostedEvents = getUserHostedEvents(currentUserId);
-  const hostedEventsWithHost = hostedEvents
-    .map((event) => getEventWithHost(event.id))
-    .filter((event) => event !== undefined);
+  // 인증되지 않은 경우 로그인 페이지로 리다이렉트
+  if (authError || !user) {
+    redirect("/auth/login");
+  }
 
-  // 내가 참여한 이벤트
-  const participatingEvents = getUserEvents(currentUserId);
-  const participatingEventsWithHost = participatingEvents
-    .map((event) => getEventWithHost(event.id))
-    .filter((event) => event !== undefined);
+  // B. 이벤트 데이터 조회
+  const hostedEventsWithHost = await getUserHostedEvents(user.id);
+  const participatingEventsWithHost = await getUserParticipatingEvents(user.id);
 
   // 호스팅 이벤트가 있을 때만 FAB 표시
-  const showFAB = hostedEvents.length > 0;
+  const showFAB = hostedEventsWithHost.length > 0;
 
   return (
     <div className="space-y-8 pb-24">
