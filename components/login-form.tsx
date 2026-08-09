@@ -35,7 +35,11 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
 
       // 로그인 성공
       showSuccess("로그인되었습니다");
-      router.push("/");
+
+      // redirect 쿼리 파라미터가 있으면 해당 경로로, 없으면 홈으로 이동
+      const searchParams = new URLSearchParams(window.location.search);
+      const redirectTo = searchParams.get("redirect") || "/";
+      router.push(redirectTo);
     } catch (error: unknown) {
       const message = getAuthErrorMessage(error);
       showError(message);

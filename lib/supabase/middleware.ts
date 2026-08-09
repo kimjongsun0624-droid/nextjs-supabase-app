@@ -98,6 +98,8 @@ export async function updateSession(request: NextRequest) {
     console.log("no user, redirecting to login page");
     const url = request.nextUrl.clone();
     url.pathname = "/auth/login";
+    // 원래 요청 경로를 redirect 쿼리 파라미터로 보존
+    url.searchParams.set("redirect", request.nextUrl.pathname);
     return NextResponse.redirect(url);
   }
 

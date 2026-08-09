@@ -19,7 +19,10 @@ export function SocialLoginButtons() {
     setError(null);
 
     try {
-      const { error } = await signInWithGoogle("/");
+      // 현재 페이지의 redirect 쿼리 파라미터를 OAuth 콜백에 전달
+      const searchParams = new URLSearchParams(window.location.search);
+      const redirectTo = searchParams.get("redirect") || "/";
+      const { error } = await signInWithGoogle(redirectTo);
       if (error) throw error;
     } catch (error: unknown) {
       const errorMessage = getAuthErrorMessage(error);
