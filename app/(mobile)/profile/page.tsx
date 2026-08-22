@@ -1,9 +1,13 @@
+import { redirect } from "next/navigation";
+import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { getUserById, getUserHostedEvents, getUserEvents } from "@/lib/data";
+import { createClient } from "@/lib/supabase/server";
+import { getUserProfile } from "@/lib/queries/profile";
+import { getUserHostedEvents, getUserParticipatingEvents } from "@/lib/queries/events";
 import { getInitials } from "@/lib/utils/format";
-import { Calendar, Users, LogOut } from "lucide-react";
+import { Calendar, Users, LogOut, Settings } from "lucide-react";
 import { signOut } from "@/app/actions/auth";
 
 /**
@@ -12,22 +16,31 @@ import { signOut } from "@/app/actions/auth";
  * 현재 사용자의 프로필 정보와 통계를 표시합니다.
  */
 export default async function ProfilePage() {
-  const currentUserId = "user-001"; // Phase 2: 하드코딩
+  // 1. 인증 확인
+  const supabase = await createClient();
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
 
-  // 사용자 정보 조회
-  const user = getUserById(currentUserId);
+  if (authError || !user) {
+    redirect("/auth/login");
+  }
 
-  if (!user) {
+  // 2. 프로필 조회
+  const profile = await getUserProfile(user.id);
+
+  if (!profile) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
-        <p className="text-muted-foreground">사용자를 찾을 수 없습니다.</p>
+        <p className="text-muted-foreground">프로필을 찾을 수 없습니다.</p>
       </div>
     );
   }
 
-  // 통계 정보
-  const hostedEvents = getUserHostedEvents(currentUserId);
-  const participatingEvents = getUserEvents(currentUserId);
+  // 3. 통계 정보
+  const hostedEvents = await getUserHostedEvents(user.id);
+  const participatingEvents = await getUserParticipatingEvents(user.id);
 
   return (
     <div className="space-y-6 pb-8">
@@ -36,12 +49,12 @@ export default async function ProfilePage() {
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
             <Avatar className="h-20 w-20">
-              <AvatarImage src={user.avatar_url ?? undefined} alt={user.full_name ?? ""} />
-              <AvatarFallback className="text-2xl">{getInitials(user.full_name)}</AvatarFallback>
+              <AvatarImage src={profile.avatar_url ?? undefined} alt={profile.username ?? ""} />
+              <AvatarFallback className="text-2xl">{getInitials(profile.username)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
-              <h1 className="text-2xl font-bold">{user.full_name}</h1>
-              <p className="text-muted-foreground text-sm">{user.email}</p>
+              <h1 className="text-2xl font-bold">{profile.username}</h1>
+              <p className="text-muted-foreground text-sm">{profile.email}</p>
             </div>
           </div>
         </CardContent>
@@ -76,16 +89,30 @@ export default async function ProfilePage() {
             <div className="space-y-1 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">역할</span>
-                <span className="font-medium">{user.role === "admin" ? "관리자" : "사용자"}</span>
+                <span className="font-medium">
+                  {profile.role === "admin" ? "관리자" : "사용자"}
+                </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-muted-foreground">가입일</span>
                 <span className="font-medium">
-                  {new Date(user.created_at).toLocaleDateString("ko-KR")}
+                  {new Date(profile.created_at).toLocaleDateString("ko-KR")}
                 </span>
               </div>
             </div>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* 프로필 수정 버튼 */}
+      <Card>
+        <CardContent className="pt-6">
+          <Link href="/profile/edit">
+            <Button variant="outline" className="w-full" size="lg">
+              <Settings className="mr-2 h-5 w-5" />
+              프로필 수정
+            </Button>
+          </Link>
         </CardContent>
       </Card>
 

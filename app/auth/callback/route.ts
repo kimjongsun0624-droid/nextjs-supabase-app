@@ -17,7 +17,35 @@ export async function GET(request: NextRequest) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      // 인증 성공: 지정된 페이지 또는 기본 페이지로 리다이렉트
+      // 인증 성공: 사용자 프로필 조회하여 닉네임 확인
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("username")
+          .eq("id", user.id)
+          .single();
+
+        // 닉네임이 없으면 설정 페이지로 리다이렉트 (next 파라미터 보존)
+        if (!profile?.username) {
+          const forwardedHost = request.headers.get("x-forwarded-host");
+          const isLocalEnv = process.env.NODE_ENV === "development";
+          const setupUrl = `/auth/setup-profile?next=${encodeURIComponent(next)}`;
+
+          if (isLocalEnv) {
+            return NextResponse.redirect(`${origin}${setupUrl}`);
+          } else if (forwardedHost) {
+            return NextResponse.redirect(`https://${forwardedHost}${setupUrl}`);
+          } else {
+            return NextResponse.redirect(`${origin}${setupUrl}`);
+          }
+        }
+      }
+
+      // 닉네임이 있으면 원래 페이지로 리다이렉트 (기존 로직)
       const forwardedHost = request.headers.get("x-forwarded-host");
       const isLocalEnv = process.env.NODE_ENV === "development";
 
