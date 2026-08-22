@@ -303,6 +303,155 @@ export async function updateEventAction(
 }
 
 /**
+ * 초대 링크로 이벤트 참여 Server Action
+ *
+ * 초대 코드를 사용하여 이벤트에 참여합니다.
+ * 중복 참여는 데이터베이스 제약 조건으로 방지됩니다.
+ *
+ * @param inviteCode - 이벤트 초대 코드
+ * @returns Promise<ActionResult<{ eventId: string }>> - 참여 결과 및 이벤트 ID
+ *
+ * @example
+ * ```typescript
+ * const result = await joinEventByInviteCodeAction(inviteCode);
+ * if (result.success) {
+ *   router.push(`/events/${result.data.eventId}`);
+ * }
+ * ```
+ */
+export async function joinEventByInviteCodeAction(
+  inviteCode: string
+): Promise<ActionResult<{ eventId: string }>> {
+  try {
+    // A. Supabase 클라이언트 생성 (함수 내부에서 매번 새로 생성)
+    const supabase = await createClient();
+
+    // B. 인증 확인
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    console.log("인증 상태 확인:", {
+      hasUser: !!user,
+      userId: user?.id,
+      authError: authError?.message,
+    });
+
+    if (authError || !user) {
+      console.error("인증 실패:", authError);
+      return {
+        success: false,
+        message: "로그인이 필요합니다.",
+      };
+    }
+
+    // C. 초대 코드로 이벤트 조회
+    console.log("초대 코드로 이벤트 조회:", { inviteCode });
+
+    const { data: event, error: eventError } = await supabase
+      .from("events")
+      .select("id, title")
+      .eq("invite_code", inviteCode)
+      .single();
+
+    if (eventError || !event) {
+      console.error("이벤트 조회 실패:", {
+        error: eventError,
+        code: eventError?.code,
+        message: eventError?.message,
+      });
+      return {
+        success: false,
+        message: "존재하지 않는 초대 코드입니다.",
+      };
+    }
+
+    // D. 중복 참여 체크 (애플리케이션 레벨)
+    const { data: existingParticipant, error: checkError } = await supabase
+      .from("event_participants")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("event_id", event.id)
+      .single();
+
+    if (checkError && checkError.code !== "PGRST116") {
+      // PGRST116: 결과 없음 (정상)
+      console.error("중복 참여 체크 실패:", checkError);
+    }
+
+    if (existingParticipant) {
+      console.log("이미 참여한 이벤트:", {
+        userId: user.id,
+        eventId: event.id,
+      });
+      return {
+        success: false,
+        message: "이미 참여한 이벤트입니다.",
+      };
+    }
+
+    // E. 참여자 추가
+    console.log("참여자 추가 시도:", {
+      userId: user.id,
+      eventId: event.id,
+      eventTitle: event.title,
+    });
+
+    const { error: insertError } = await supabase.from("event_participants").insert({
+      event_id: event.id,
+      user_id: user.id,
+      role: "participant",
+    });
+
+    if (insertError) {
+      console.error("참여자 추가 실패:", {
+        error: insertError,
+        code: insertError?.code,
+        message: insertError?.message,
+        details: insertError?.details,
+      });
+
+      // UNIQUE 제약 조건 위반 처리 (데이터베이스 레벨 중복 방지)
+      if (insertError.code === "23505") {
+        return {
+          success: false,
+          message: "이미 참여한 이벤트입니다.",
+        };
+      }
+
+      return {
+        success: false,
+        message: `이벤트 참여에 실패했습니다: ${insertError.message || "알 수 없는 오류"}`,
+      };
+    }
+
+    // F. 캐시 무효화
+    revalidatePath("/events");
+    revalidatePath(`/events/${event.id}`);
+
+    console.log("이벤트 참여 성공:", {
+      userId: user.id,
+      eventId: event.id,
+    });
+
+    return {
+      success: true,
+      message: "이벤트에 참여했습니다!",
+      data: {
+        eventId: event.id,
+      },
+    };
+  } catch (error) {
+    console.error("이벤트 참여 중 예외 발생:", error);
+    return {
+      success: false,
+      message: "이벤트 참여 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+    };
+  }
+}
+
+/**
  * 이벤트 삭제 Server Action
  *
  * 기존 이벤트를 삭제합니다. 주최자만 삭제할 수 있습니다.

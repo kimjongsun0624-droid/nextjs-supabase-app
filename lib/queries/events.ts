@@ -23,7 +23,7 @@ export async function getEventWithHost(eventId: string): Promise<EventWithHost |
       .select(
         `
         *,
-        host:profiles!events_created_by_fkey(id, full_name, avatar_url)
+        host:profiles!events_created_by_fkey(id, username, avatar_url)
       `
       )
       .eq("id", eventId)
@@ -72,7 +72,7 @@ export async function getUserHostedEvents(userId: string): Promise<EventWithHost
       .select(
         `
         *,
-        host:profiles!events_created_by_fkey(id, full_name, avatar_url)
+        host:profiles!events_created_by_fkey(id, username, avatar_url)
       `
       )
       .eq("created_by", userId)
@@ -149,7 +149,7 @@ export async function getUserParticipatingEvents(userId: string): Promise<EventW
       .select(
         `
         *,
-        host:profiles!events_created_by_fkey(id, full_name, avatar_url)
+        host:profiles!events_created_by_fkey(id, username, avatar_url)
       `
       )
       .in("id", eventIds)
@@ -207,7 +207,7 @@ export async function getEventDetail(eventId: string) {
       .select(
         `
         *,
-        host:profiles!events_created_by_fkey(id, full_name, avatar_url)
+        host:profiles!events_created_by_fkey(id, username, avatar_url)
       `
       )
       .eq("id", eventId)
@@ -226,7 +226,7 @@ export async function getEventDetail(eventId: string) {
         id,
         role,
         joined_at,
-        user:profiles!event_participants_user_id_fkey(id, full_name, avatar_url)
+        user:profiles!event_participants_user_id_fkey(id, username, avatar_url)
       `
       )
       .eq("event_id", eventId)
@@ -283,5 +283,76 @@ export async function isUserHost(userId: string, eventId: string): Promise<boole
   } catch {
     // isUserHost 예외 발생 시 false 반환
     return false;
+  }
+}
+
+/**
+ * 초대 코드로 이벤트 조회 (호스트 정보 및 참여자 수 포함)
+ *
+ * @param inviteCode - 이벤트 초대 코드
+ * @param userId - 현재 사용자 ID (선택 사항, 참여 여부 확인용)
+ * @returns Promise<EventWithHost & { isParticipating: boolean } | null> - 이벤트 정보 또는 null
+ */
+export async function getEventByInviteCode(
+  inviteCode: string,
+  userId?: string
+): Promise<(EventWithHost & { isParticipating: boolean }) | null> {
+  try {
+    const supabase = await createClient();
+
+    // 이벤트 기본 정보 + 호스트 정보 조회
+    const { data: event, error: eventError } = await supabase
+      .from("events")
+      .select(
+        `
+        *,
+        host:profiles!events_created_by_fkey(id, username, avatar_url)
+      `
+      )
+      .eq("invite_code", inviteCode)
+      .single();
+
+    if (eventError || !event) {
+      // 이벤트가 없거나 조회 실패 시 조용히 null 반환
+      return null;
+    }
+
+    // 참여자 수 조회
+    const { count, error: countError } = await supabase
+      .from("event_participants")
+      .select("*", { count: "exact", head: true })
+      .eq("event_id", event.id);
+
+    if (countError) {
+      // 참여자 수 조회 실패 시 0으로 처리
+    }
+
+    // 참여 여부 확인 (userId가 제공된 경우에만)
+    let isParticipating = false;
+    if (userId) {
+      const { data: participant, error: participantError } = await supabase
+        .from("event_participants")
+        .select("id")
+        .eq("user_id", userId)
+        .eq("event_id", event.id)
+        .single();
+
+      if (participantError && participantError.code !== "PGRST116") {
+        // PGRST116: 결과 없음 (정상)
+      }
+
+      isParticipating = !!participant;
+    }
+
+    // EventWithHost 타입으로 변환하고 isParticipating 추가
+    return {
+      ...event,
+      host: Array.isArray(event.host) ? event.host[0] : event.host,
+      participant_count: count ?? 0,
+      isParticipating,
+    } as EventWithHost & { isParticipating: boolean };
+  } catch {
+    // getEventByInviteCode 예외 발생 시 null 반환
+    return null;
   }
 }

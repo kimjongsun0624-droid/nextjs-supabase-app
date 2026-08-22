@@ -4,19 +4,20 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { showSuccess } from "@/lib/utils/toast";
+import { showSuccess, showError } from "@/lib/utils/toast";
+import { joinEventByInviteCodeAction } from "@/app/actions/events";
 
 interface JoinButtonProps {
-  eventId: string;
+  inviteCode: string;
   eventTitle: string;
 }
 
 /**
  * 이벤트 참여 버튼 (Client Component)
  *
- * 이벤트 참여 액션을 처리하고 성공 시 이벤트 상세 페이지로 이동합니다.
+ * 초대 코드를 사용하여 이벤트에 참여하고 성공 시 이벤트 상세 페이지로 이동합니다.
  */
-export function JoinButton({ eventId, eventTitle }: JoinButtonProps) {
+export function JoinButton({ inviteCode, eventTitle }: JoinButtonProps) {
   const router = useRouter();
   const [isJoining, setIsJoining] = useState(false);
 
@@ -27,16 +28,23 @@ export function JoinButton({ eventId, eventTitle }: JoinButtonProps) {
     try {
       setIsJoining(true);
 
-      // API 호출 시뮬레이션 (Phase 2: 더미 데이터)
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // 실제 Server Action 호출
+      const result = await joinEventByInviteCodeAction(inviteCode);
 
-      // 성공 토스트
-      showSuccess(`"${eventTitle}" 이벤트에 참여했습니다!`);
+      // 실패 처리
+      if (!result.success) {
+        showError(result.message);
+        setIsJoining(false);
+        return;
+      }
 
-      // 이벤트 상세 페이지로 이동
-      router.push(`/events/${eventId}`);
+      // 성공 처리
+      showSuccess(result.message);
+      router.refresh(); // Server Component 재검증
+      router.push(`/events/${result.data?.eventId}`);
     } catch (error) {
       console.error("Failed to join event:", error);
+      showError("이벤트 참여 중 오류가 발생했습니다.");
       setIsJoining(false);
     }
   };
