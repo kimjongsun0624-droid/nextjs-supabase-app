@@ -73,17 +73,17 @@ export function ParticipantCard({
       <Avatar className={styles.avatar}>
         <AvatarImage
           src={participant.user.avatar_url ?? undefined}
-          alt={participant.user.full_name ?? ""}
+          alt={participant.user.username ?? ""}
         />
         <AvatarFallback className={styles.avatarText}>
-          {getInitials(participant.user.full_name)}
+          {getInitials(participant.user.username)}
         </AvatarFallback>
       </Avatar>
 
       {/* 정보 */}
       <div className="flex flex-1 items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <p className={cn("truncate font-medium", styles.name)}>{participant.user.full_name}</p>
+          <p className={cn("truncate font-medium", styles.name)}>{participant.user.username}</p>
           {showRole && (
             <p className={cn("text-muted-foreground", styles.role)}>
               {participant.role === "host" ? "호스트" : "참여자"}

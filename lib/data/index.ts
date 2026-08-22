@@ -69,7 +69,7 @@ export function getEventParticipants(eventId: string): ParticipantWithUser[] {
         ...participant,
         user: {
           id: user.id,
-          full_name: user.full_name,
+          username: user.username,
           avatar_url: user.avatar_url,
         },
       };
@@ -127,7 +127,7 @@ export function getEventWithHost(eventId: string): EventWithHost | undefined {
     ...event,
     host: {
       id: host.id,
-      full_name: host.full_name,
+      username: host.username,
       avatar_url: host.avatar_url,
     },
     participant_count: participants.length,

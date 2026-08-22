@@ -154,12 +154,12 @@ export default async function EventDetailPage({ params }: { params: Promise<{ id
                     <Avatar>
                       <AvatarImage
                         src={participant.user.avatar_url ?? undefined}
-                        alt={participant.user.full_name ?? ""}
+                        alt={participant.user.username ?? ""}
                       />
-                      <AvatarFallback>{getInitials(participant.user.full_name)}</AvatarFallback>
+                      <AvatarFallback>{getInitials(participant.user.username)}</AvatarFallback>
                     </Avatar>
                     <div>
-                      <p className="font-medium">{participant.user.full_name}</p>
+                      <p className="font-medium">{participant.user.username}</p>
                     </div>
                   </div>
                   {participant.role === "host" && <Badge variant="secondary">호스트</Badge>}

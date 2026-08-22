@@ -45,16 +45,17 @@ export function formatDateShort(dateString: string): string {
 }
 
 /**
- * 이름에서 이니셜 추출 (최대 2자리)
+ * 닉네임에서 이니셜 추출 (최대 2자리)
  *
- * 한글: 성+이름 첫 글자 (예: "김민준" → "김민")
- * 영문: 각 단어의 첫 글자 (예: "John Doe" → "JD")
+ * 한글: 첫 2글자 (예: "김민준" → "김민", "코치타임" → "코치")
+ * 영문: 각 단어의 첫 글자 또는 첫 2글자 (예: "John Doe" → "JD", "CoachTime" → "CO")
  *
- * @param name - 사용자 이름 (null 허용)
+ * @param name - 사용자 닉네임 (null 허용)
  * @returns 최대 2자리의 이니셜 문자열
  *
  * @example
- * getInitials("김민준") // => "김민"
+ * getInitials("김민준1234") // => "김민"
+ * getInitials("CoachTime") // => "CO"
  * getInitials("John Doe") // => "JD"
  * getInitials("A") // => "A"
  * getInitials(null) // => ""

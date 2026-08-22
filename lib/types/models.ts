@@ -61,11 +61,11 @@ export type EventParticipant = Database["public"]["Tables"]["event_participants"
  *
  * 이벤트 목록 표시 시 사용하는 확장 타입입니다.
  *
- * @property host - 이벤트 생성자 정보 (id, full_name, avatar_url만 포함)
+ * @property host - 이벤트 생성자 정보 (id, username, avatar_url만 포함)
  * @property participant_count - 참여자 수
  */
 export interface EventWithHost extends Event {
-  host: Pick<User, "id" | "full_name" | "avatar_url">;
+  host: Pick<User, "id" | "username" | "avatar_url">;
   participant_count: number;
 }
 
@@ -74,10 +74,10 @@ export interface EventWithHost extends Event {
  *
  * 참여자 목록 표시 시 사용하는 확장 타입입니다.
  *
- * @property user - 참여자 사용자 정보 (id, full_name, avatar_url만 포함)
+ * @property user - 참여자 사용자 정보 (id, username, avatar_url만 포함)
  */
 export interface ParticipantWithUser extends EventParticipant {
-  user: Pick<User, "id" | "full_name" | "avatar_url">;
+  user: Pick<User, "id" | "username" | "avatar_url">;
 }
 
 /**
