@@ -84,3 +84,117 @@ export interface UserTableRow extends User {
   created_events_count: number;
   participated_events_count: number;
 }
+
+/**
+ * 페이지네이션 결과 타입
+ *
+ * 관리자 테이블의 표준 응답 형식입니다.
+ * 페이지네이션 정보와 함께 데이터를 반환합니다.
+ *
+ * @template T - 데이터 항목 타입 (EventTableRow, UserTableRow 등)
+ * @property data - 현재 페이지의 데이터 배열
+ * @property total - 전체 항목 수
+ * @property page - 현재 페이지 번호 (1부터 시작)
+ * @property pageSize - 페이지당 항목 수
+ * @property totalPages - 전체 페이지 수
+ *
+ * @example
+ * ```typescript
+ * const result: PaginationResult<EventTableRow> = {
+ *   data: [...events],
+ *   total: 100,
+ *   page: 1,
+ *   pageSize: 10,
+ *   totalPages: 10
+ * };
+ * ```
+ */
+export interface PaginationResult<T> {
+  data: T[];
+  total: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+/**
+ * 정렬 순서 타입
+ */
+export type SortOrder = "asc" | "desc";
+
+/**
+ * 이벤트 정렬 가능 필드
+ */
+export type EventSortField = "created_at" | "event_date" | "title" | "status";
+
+/**
+ * 사용자 정렬 가능 필드
+ */
+export type UserSortField = "created_at" | "full_name" | "email" | "role";
+
+/**
+ * 기본 쿼리 파라미터 (공통)
+ *
+ * 모든 관리자 테이블 쿼리에서 공통으로 사용하는 파라미터입니다.
+ *
+ * @property searchQuery - 검색 키워드 (선택적)
+ * @property sortOrder - 정렬 순서 (기본값: 'desc')
+ * @property page - 페이지 번호 (기본값: 1)
+ * @property pageSize - 페이지당 항목 수 (기본값: 10)
+ */
+export interface BaseQueryParams {
+  searchQuery?: string;
+  sortOrder?: SortOrder;
+  page?: number;
+  pageSize?: number;
+}
+
+/**
+ * 이벤트 쿼리 파라미터
+ *
+ * 관리자 이벤트 관리 테이블에서 사용하는 쿼리 파라미터입니다.
+ *
+ * @property statusFilter - 상태 필터 ('all' | 'upcoming' | 'ongoing' | 'ended')
+ * @property sortBy - 정렬 기준 필드
+ *
+ * @example
+ * ```typescript
+ * const params: EventQueryParams = {
+ *   searchQuery: '개발',
+ *   statusFilter: 'upcoming',
+ *   sortBy: 'event_date',
+ *   sortOrder: 'asc',
+ *   page: 1,
+ *   pageSize: 10
+ * };
+ * ```
+ */
+export interface EventQueryParams extends BaseQueryParams {
+  statusFilter?: "all" | "upcoming" | "ongoing" | "ended";
+  sortBy?: EventSortField;
+}
+
+/**
+ * 사용자 쿼리 파라미터
+ *
+ * 관리자 사용자 관리 테이블에서 사용하는 쿼리 파라미터입니다.
+ *
+ * @property roleFilter - 역할 필터 ('all' | 'user' | 'admin')
+ * @property sortBy - 정렬 기준 필드
+ *
+ * @example
+ * ```typescript
+ * const params: UserQueryParams = {
+ *   searchQuery: 'john',
+ *   roleFilter: 'admin',
+ *   sortBy: 'created_at',
+ *   sortOrder: 'desc',
+ *   page: 1,
+ *   pageSize: 10
+ * };
+ * ```
+ */
+export interface UserQueryParams extends BaseQueryParams {
+  roleFilter?: "all" | "user" | "admin";
+  sortBy?: UserSortField;
+}

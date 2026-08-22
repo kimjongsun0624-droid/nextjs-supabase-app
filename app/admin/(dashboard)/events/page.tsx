@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Search, Trash2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import {
@@ -21,7 +21,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getEventTableRows } from "@/lib/data";
+import { getAdminEventsAction, deleteEventByAdminAction } from "@/app/actions/admin";
 import { formatDateShort } from "@/lib/utils/format";
 import type { EventTableRow } from "@/lib/types/admin";
 
@@ -29,31 +29,72 @@ import type { EventTableRow } from "@/lib/types/admin";
  * 이벤트 관리 페이지
  *
  * 이벤트 목록을 테이블로 표시하고, 검색, 필터링, 삭제 기능을 제공합니다.
+ * 실제 백엔드 데이터를 조회하여 표시합니다.
  */
 export default function AdminEventsPage() {
-  const [events, setEvents] = useState<EventTableRow[]>(getEventTableRows());
+  const [events, setEvents] = useState<EventTableRow[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "upcoming" | "ongoing" | "ended">("all");
 
   /**
-   * 필터링된 이벤트 목록
+   * 이벤트 목록 조회
    */
-  const filteredEvents = useMemo(() => {
-    return events
-      .filter(
-        (event) =>
-          event.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          event.invite_code.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-      .filter((event) => statusFilter === "all" || event.status === statusFilter);
-  }, [events, searchQuery, statusFilter]);
+  const fetchEvents = async () => {
+    setIsLoading(true);
+    try {
+      const result = await getAdminEventsAction({
+        searchQuery,
+        statusFilter,
+        sortBy: "created_at",
+        sortOrder: "desc",
+        page: 1,
+        pageSize: 100, // 페이지네이션 구현 전까지는 큰 값 사용
+      });
+
+      if (result.success && result.data) {
+        setEvents(result.data.data);
+      } else {
+        console.error("이벤트 목록 조회 실패:", result.message);
+        alert(result.message || "이벤트 목록을 불러오지 못했습니다.");
+      }
+    } catch (error) {
+      console.error("이벤트 목록 조회 오류:", error);
+      alert("이벤트 목록을 불러오는 중 오류가 발생했습니다.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  /**
+   * 컴포넌트 마운트 시 및 필터 변경 시 데이터 조회
+   */
+  useEffect(() => {
+    fetchEvents();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchQuery, statusFilter]);
 
   /**
    * 이벤트 삭제 핸들러
    */
-  const handleDelete = (eventId: string, eventTitle: string) => {
-    if (confirm(`"${eventTitle}" 이벤트를 삭제하시겠습니까?`)) {
-      setEvents((prev) => prev.filter((event) => event.id !== eventId));
+  const handleDelete = async (eventId: string, eventTitle: string) => {
+    if (!confirm(`"${eventTitle}" 이벤트를 삭제하시겠습니까?`)) {
+      return;
+    }
+
+    try {
+      const result = await deleteEventByAdminAction(eventId);
+
+      if (result.success) {
+        alert(result.message);
+        // 이벤트 목록 새로고침
+        fetchEvents();
+      } else {
+        alert(result.message);
+      }
+    } catch (error) {
+      console.error("이벤트 삭제 오류:", error);
+      alert("이벤트 삭제 중 오류가 발생했습니다.");
     }
   };
 
@@ -121,59 +162,63 @@ export default function AdminEventsPage() {
       {/* 이벤트 테이블 */}
       <Card>
         <CardHeader>
-          <CardTitle>
-            이벤트 목록 ({filteredEvents.length}/{events.length})
-          </CardTitle>
+          <CardTitle>이벤트 목록 ({events.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>제목</TableHead>
-                  <TableHead>초대 코드</TableHead>
-                  <TableHead>날짜</TableHead>
-                  <TableHead>상태</TableHead>
-                  <TableHead>호스트</TableHead>
-                  <TableHead>참여자</TableHead>
-                  <TableHead className="text-right">액션</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredEvents.length > 0 ? (
-                  filteredEvents.map((event) => (
-                    <TableRow key={event.id}>
-                      <TableCell className="font-medium">{event.title}</TableCell>
-                      <TableCell>
-                        <code className="bg-muted rounded px-2 py-1 text-sm">
-                          {event.invite_code}
-                        </code>
-                      </TableCell>
-                      <TableCell>{formatDateShort(event.event_date)}</TableCell>
-                      <TableCell>{getStatusBadge(event.status)}</TableCell>
-                      <TableCell>{event.host_name}</TableCell>
-                      <TableCell>{event.participant_count}명</TableCell>
-                      <TableCell className="text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleDelete(event.id, event.title)}
-                        >
-                          <Trash2 className="text-destructive h-4 w-4" />
-                        </Button>
+          {isLoading ? (
+            <div className="flex h-24 items-center justify-center">
+              <p className="text-muted-foreground">로딩 중...</p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>제목</TableHead>
+                    <TableHead>초대 코드</TableHead>
+                    <TableHead>날짜</TableHead>
+                    <TableHead>상태</TableHead>
+                    <TableHead>호스트</TableHead>
+                    <TableHead>참여자</TableHead>
+                    <TableHead className="text-right">액션</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {events.length > 0 ? (
+                    events.map((event) => (
+                      <TableRow key={event.id}>
+                        <TableCell className="font-medium">{event.title}</TableCell>
+                        <TableCell>
+                          <code className="bg-muted rounded px-2 py-1 text-sm">
+                            {event.invite_code}
+                          </code>
+                        </TableCell>
+                        <TableCell>{formatDateShort(event.event_date)}</TableCell>
+                        <TableCell>{getStatusBadge(event.status)}</TableCell>
+                        <TableCell>{event.host_name}</TableCell>
+                        <TableCell>{event.participant_count}명</TableCell>
+                        <TableCell className="text-right">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleDelete(event.id, event.title)}
+                          >
+                            <Trash2 className="text-destructive h-4 w-4" />
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))
+                  ) : (
+                    <TableRow>
+                      <TableCell colSpan={7} className="text-muted-foreground h-24 text-center">
+                        검색 결과가 없습니다.
                       </TableCell>
                     </TableRow>
-                  ))
-                ) : (
-                  <TableRow>
-                    <TableCell colSpan={7} className="text-muted-foreground h-24 text-center">
-                      검색 결과가 없습니다.
-                    </TableCell>
-                  </TableRow>
-                )}
-              </TableBody>
-            </Table>
-          </div>
+                  )}
+                </TableBody>
+              </Table>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
