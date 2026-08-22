@@ -166,3 +166,5 @@ import { Button } from "@/components/ui/button";
 - **다크 모드**: next-themes를 통해 시스템 설정 기반 자동 전환 지원
 
 💡 **상세 규칙은 위 개발 가이드 문서들을 참조하세요**
+- 테스트 계정: gymcoding@gmail.com / qwer1234
+- 관리자 테스트 계정: bruce.lean17@gmail.com / qwer1234
